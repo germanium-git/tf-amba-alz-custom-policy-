@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/Azure-Landing-Zones-Library/main/schemas/archetype_definition.json",
+  "name": "amba_platform",
+  "policy_assignments": [
+    "Deploy-AMBA-Storage"
+  ],
+  "policy_definitions": [
+    "Deploy_StorageAccount_Availability_Alert",
+    "Deploy_activitylog_StorageAccount_Delete"
+  ],
+  "policy_set_definitions": [
+    "Alerting-Storage"
+  ],
+  "role_definitions": []
+}

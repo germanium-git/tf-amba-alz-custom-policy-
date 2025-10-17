@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/Azure-Landing-Zones-Library/main/schemas/architecture_definition.json",
+  "name": "custom",
+  "management_groups": [
+    {
+      "archetypes": [
+        "germanium"
+      ],
+      "display_name": "germanium",
+      "exists": true,
+      "id": "germanium",
+      "parent_id": null
+    },
+    {
+      "archetypes": [
+        "amba_platform"
+      ],
+      "display_name": "platform",
+      "exists": true,
+      "id": "platform",
+      "parent_id": "germanium"
+    },
+    {
+    "archetypes": [
+        "amba_test"
+      ],
+      "display_name": "sandbox",
+      "exists": true,
+      "id": "sandbox",
+      "parent_id": "germanium"
+    }
+  ]
+}
