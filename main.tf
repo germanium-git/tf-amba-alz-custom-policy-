@@ -19,6 +19,17 @@ provider "azurerm" {
   features {}
 }
 
+# Local values to extract management group names from the custom architecture definition JSON file - required for policy assignment modifications
+locals {
+  root_management_group_name = jsondecode(file("${path.root}/lib/custom.alz_architecture_definition.json")).management_groups[0].id
+  platform_management_group_name = jsondecode(file("${path.root}/lib/custom.alz_architecture_definition.json")).management_groups[1].id
+  sandbox_management_group_name = jsondecode(file("${path.root}/lib/custom.alz_architecture_definition.json")).management_groups[2].id
+}
+
+
+# Terraform Azure Verified Pattern Module for Azure Landing Zone
+# https://registry.terraform.io/modules/Azure/avm-ptn-alz/azurerm/latest
+# https://github.com/Azure/terraform-azurerm-avm-ptn-alz
 module "amba_policy" {
   source  = "Azure/avm-ptn-alz/azurerm"
   version = "0.12.0"
@@ -28,6 +39,20 @@ module "amba_policy" {
   architecture_name  = "custom"
   location           = var.location
   parent_resource_id = data.azapi_client_config.current.tenant_id
+
+  # Optional Inputs:
+
+  policy_assignments_to_modify = {
+    (local.platform_management_group_name) = {
+      policy_assignments = {
+        Deploy-AMBA-Storage = {
+          parameters = {
+            ALZMonitorResourceGroupLocation = jsonencode({ value = "westeurope" })
+          }
+        }
+      }
+    }
+  }
   policy_default_values = {
     amba_alz_management_subscription_id = jsonencode({ value = var.management_subscription_id != "" ? var.management_subscription_id : data.azapi_client_config.current.subscription_id })
     amba_alz_resource_group_location    = jsonencode({ value = var.location })
@@ -46,3 +71,22 @@ module "amba_policy" {
     amba_alz_byo_action_group           = jsonencode({ value = var.bring_your_own_action_group_resource_id })
   }
 }
+
+
+# Other Optional Inputs:
+# delays
+# dependencies
+# enable_telemetry
+# management_group_hierarchy_settings
+# management_group_role_assignments
+# override_policy_definition_parameter_assign_permissions_set
+# override_policy_definition_parameter_assign_permissions_unset
+# partner_id
+# policy_assignment_non_compliance_message_settings
+# resource_api_versions
+# retries
+# role_assignment_definition_lookup_enabled
+# role_assignment_name_use_random_uuid
+# schema_validation_enabled
+# subscription_placement
+# timeouts

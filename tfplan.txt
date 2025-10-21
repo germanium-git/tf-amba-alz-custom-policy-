@@ -1,0 +1,3193 @@
+▓   PetrNěmec        tf-amba-alz-custom-policy  ❯  tf plan --lock=false
+module.amba_policy.data.azapi_client_config.hierarchy_settings: Reading...
+data.azapi_client_config.current: Reading...
+module.amba_policy.data.azapi_client_config.hierarchy_settings: Read complete after 4s [id=clientConfigs/subscriptionId=e73bb73d-1ac6-4903-80c9-eec096321662;tenantId=53d48685-b0bb-4390-bdc7-8719aa67c9fc]
+data.azapi_client_config.current: Read complete after 4s [id=clientConfigs/subscriptionId=e73bb73d-1ac6-4903-80c9-eec096321662;tenantId=53d48685-b0bb-4390-bdc7-8719aa67c9fc]
+module.amba_policy.data.alz_architecture.this: Reading...
+module.amba_policy.data.alz_architecture.this: Read complete after 0s [id=custom]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.amba_policy.azapi_resource.policy_assignments["germanium/Deploy-AMBA-SvcHealth"] will be created
+  + resource "azapi_resource" "policy_assignments" {
+      + body                             = {
+          + properties = {
+              + description           = "This initiative deploys Azure Monitor Baseline Alerts (AMBA-ALZ) to monitor Service Health Events such as Service issues, Planned maintenance, Health advisories, Security advisories, and Resource health."
+              + displayName           = "Deploy Azure Monitor Baseline Alerts (AMBA-ALZ) for Service Health"
+              + enforcementMode       = "Default"
+              + metadata              = {
+                  + _deployed_by_amba = true
+                  + createdBy         = ""
+                  + createdOn         = ""
+                  + updatedBy         = ""
+                  + updatedOn         = ""
+                }
+              + nonComplianceMessages = [
+                  + {
+                      + message = "Alerting {enforcementMode} be deployed to Azure services."
+                    },
+                ]
+              + notScopes             = []
+              + overrides             = null
+              + parameters            = {
+                  + ALZArmRoleId                         = {
+                      + value = []
+                    }
+                  + ALZEventHubResourceId                = {
+                      + value = []
+                    }
+                  + ALZFunctionResourceId                = {
+                      + value = ""
+                    }
+                  + ALZFunctionTriggerUrl                = {
+                      + value = ""
+                    }
+                  + ALZLogicappCallbackUrl               = {
+                      + value = ""
+                    }
+                  + ALZLogicappResourceId                = {
+                      + value = ""
+                    }
+                  + ALZMonitorActionGroupEmail           = {
+                      + value = []
+                    }
+                  + ALZMonitorDisableTagName             = {
+                      + value = "MonitorDisable"
+                    }
+                  + ALZMonitorDisableTagValues           = {
+                      + value = [
+                          + "true",
+                          + "Test",
+                          + "Dev",
+                          + "Sandbox",
+                        ]
+                    }
+                  + ALZMonitorResourceGroupLocation      = {
+                      + value = "swedencentral"
+                    }
+                  + ALZMonitorResourceGroupName          = {
+                      + value = "rg-amba-monitoring-001"
+                    }
+                  + ALZMonitorResourceGroupTags          = {
+                      + value = {
+                          + _deployed_by_amba = "true"
+                        }
+                    }
+                  + ALZWebhookServiceUri                 = {
+                      + value = []
+                    }
+                  + BYOActionGroup                       = {
+                      + value = []
+                    }
+                  + BYOAlertProcessingRule               = {
+                      + value = ""
+                    }
+                  + ResHlthUnhealthyPolicyEffect         = {
+                      + value = "deployIfNotExists"
+                    }
+                  + serviceHealthAdvisoryPolicyEffect    = {
+                      + value = "deployIfNotExists"
+                    }
+                  + serviceHealthIncidentPolicyEffect    = {
+                      + value = "deployIfNotExists"
+                    }
+                  + serviceHealthMaintenancePolicyEffect = {
+                      + value = "deployIfNotExists"
+                    }
+                  + serviceHealthSecurityPolicyEffect    = {
+                      + value = "deployIfNotExists"
+                    }
+                }
+              + policyDefinitionId    = "/providers/Microsoft.Management/managementGroups/germanium/providers/Microsoft.Authorization/policySetDefinitions/Alerting-ServiceHealth"
+              + resourceSelectors     = null
+            }
+        }
+      + id                               = (known after apply)
+      + ignore_casing                    = false
+      + ignore_missing_property          = true
+      + ignore_null_property             = false
+      + location                         = "swedencentral"
+      + name                             = "Deploy-AMBA-SvcHealth"
+      + output                           = (known after apply)
+      + parent_id                        = "/providers/Microsoft.Management/managementGroups/germanium"
+      + replace_triggers_external_values = [
+          + "/providers/Microsoft.Management/managementGroups/germanium/providers/Microsoft.Authorization/policySetDefinitions/Alerting-ServiceHealth",
+          + "swedencentral",
+        ]
+      + retry                            = {
+          + error_message_regex  = [
+              + "AuthorizationFailed",
+              + "The policy definition specified in policy assignment '.+' is out of scope",
+            ]
+          + interval_seconds     = 5
+          + max_interval_seconds = 30
+          + multiplier           = 1.5
+          + randomization_factor = 0.5
+        }
+      + schema_validation_enabled        = true
+      + sensitive_body                   = (write-only attribute)
+      + type                             = "Microsoft.Authorization/policyAssignments@2024-04-01"
+
+      + identity {
+          + principal_id = (known after apply)
+          + tenant_id    = (known after apply)
+          + type         = "SystemAssigned"
+        }
+
+      + timeouts {
+          + create = "20m"
+          + delete = "5m"
+          + read   = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_ServiceHealth_ActionGroups"] will be created
+  + resource "azapi_resource" "policy_definitions" {
+      + body                      = {
+          + properties = {
+              + description = "Policy to audit/deploy action group for Service Health alerts"
+              + displayName = "Deploy Azure Monitor Baseline Alerts (AMBA-ALZ) - Service Health Action Group"
+              + metadata    = {
+                  + _deployed_by_amba    = "True"
+                  + alzCloudEnvironments = [
+                      + "AzureCloud",
+                    ]
+                  + category             = "Monitoring"
+                  + source               = "https://github.com/Azure/azure-monitor-baseline-alerts/"
+                  + version              = "1.4.1"
+                }
+              + mode        = "All"
+              + parameters  = {
+                  + ALZArmRoleId                    = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Arm Built-in Role Ids for action group to send alerts to"
+                          + displayName = "Arm Role Ids"
+                        }
+                      + type         = "array"
+                    }
+                  + ALZEventHubResourceId           = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Event Hub resource Ids for action group to send alerts to"
+                          + displayName = "Event Hub resource Ids"
+                        }
+                      + type         = "array"
+                    }
+                  + ALZFunctionResourceId           = {
+                      + defaultValue = ""
+                      + metadata     = {
+                          + description = "Function Resource Id for Action Group to send alerts to"
+                          + displayName = "Function Resource Id"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZFunctionTriggerUrl           = {
+                      + defaultValue = ""
+                      + metadata     = {
+                          + description = "URL that triggers the Function"
+                          + displayName = "Function Trigger URL"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZLogicappCallbackUrl          = {
+                      + defaultValue = ""
+                      + metadata     = {
+                          + description = "Callback URL that triggers the Logic App"
+                          + displayName = "Logic App Callback URL"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZLogicappResourceId           = {
+                      + defaultValue = ""
+                      + metadata     = {
+                          + description = "Logic App Resource Id for Action Group to send alerts to"
+                          + displayName = "Logic App Resource Id"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZMonitorActionGroupEmail      = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Email addresses to send alerts to"
+                          + displayName = "Action Group Email Addresses"
+                        }
+                      + type         = "Array"
+                    }
+                  + ALZMonitorResourceGroupLocation = {
+                      + defaultValue = "centralus"
+                      + metadata     = {
+                          + description = "Location of the Resource group the alert is placed in"
+                          + displayName = "Resource Group Location"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZMonitorResourceGroupName     = {
+                      + defaultValue = "rg-amba-monitoring-001"
+                      + metadata     = {
+                          + description = "Resource group the alert is placed in"
+                          + displayName = "Resource Group Name"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZMonitorResourceGroupTags     = {
+                      + defaultValue = {
+                          + _deployed_by_amba = true
+                        }
+                      + metadata     = {
+                          + description = "Tags on the Resource group the alert is placed in"
+                          + displayName = "Resource Group Tags"
+                        }
+                      + type         = "Object"
+                    }
+                  + ALZWebhookServiceUri            = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Indicates the service uri(s) of the webhook to send alerts to"
+                          + displayName = "Webhook Service Uri(s)"
+                        }
+                      + type         = "Array"
+                    }
+                  + BYOActionGroup                  = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "The Resource IDs of existing Action Groups currently deployed in the environment."
+                          + displayName = "Customer defined Action Group Resource IDs"
+                        }
+                      + type         = "array"
+                    }
+                  + BYOAlertProcessingRule          = {
+                      + defaultValue = ""
+                      + metadata     = {
+                          + description = "The Resource ID of an existing Alert Processing Rule already deployed by the customer in his environment"
+                          + displayName = "Customer defined Alert Processing Rule Resource ID"
+                        }
+                      + type         = "String"
+                    }
+                  + MonitorDisableTagName           = {
+                      + defaultValue = "MonitorDisable"
+                      + metadata     = {
+                          + description = "Tag name used to disable monitoring at the resource level. Set to true if monitoring should be disabled."
+                          + displayName = "ALZ Monitoring disabled tag name"
+                        }
+                      + type         = "String"
+                    }
+                  + MonitorDisableTagValues         = {
+                      + defaultValue = [
+                          + "true",
+                          + "Test",
+                          + "Dev",
+                          + "Sandbox",
+                        ]
+                      + metadata     = {
+                          + description = "Tag value(s) used to disable monitoring at the resource level. Set to true if monitoring should be disabled."
+                          + displayName = "ALZ Monitoring disabled tag values(s)"
+                        }
+                      + type         = "Array"
+                    }
+                }
+              + policyRule  = {
+                  + if   = {
+                      + allOf = [
+                          + {
+                              + equals = "Microsoft.Resources/subscriptions"
+                              + field  = "type"
+                            },
+                          + {
+                              + field = "[concat('tags[', parameters('MonitorDisableTagName'), ']')]"
+                              + notIn = "[parameters('MonitorDisableTagValues')]"
+                            },
+                          + {
+                              + equals = "true"
+                              + value  = "[empty(parameters('BYOActionGroup'))]"
+                            },
+                        ]
+                    }
+                  + then = {
+                      + details = {
+                          + deployment         = {
+                              + location   = "northeurope"
+                              + properties = {
+                                  + mode       = "incremental"
+                                  + parameters = {
+                                      + ALZArmRoleId                    = {
+                                          + value = "[parameters('ALZArmRoleId')]"
+                                        }
+                                      + ALZEventHubResourceId           = {
+                                          + value = "[parameters('ALZEventHubResourceId')]"
+                                        }
+                                      + ALZFunctionResourceId           = {
+                                          + value = "[parameters('ALZFunctionResourceId')]"
+                                        }
+                                      + ALZFunctionTriggerUrl           = {
+                                          + value = "[parameters('ALZFunctionTriggerUrl')]"
+                                        }
+                                      + ALZLogicappCallbackUrl          = {
+                                          + value = "[parameters('ALZLogicappCallbackUrl')]"
+                                        }
+                                      + ALZLogicappResourceId           = {
+                                          + value = "[parameters('ALZLogicappResourceId')]"
+                                        }
+                                      + ALZMonitorActionGroupEmail      = {
+                                          + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                                        }
+                                      + ALZMonitorResourceGroupLocation = {
+                                          + value = "[parameters('ALZMonitorResourceGroupLocation')]"
+                                        }
+                                      + ALZMonitorResourceGroupName     = {
+                                          + value = "[parameters('ALZMonitorResourceGroupName')]"
+                                        }
+                                      + ALZMonitorResourceGroupTags     = {
+                                          + value = "[parameters('ALZMonitorResourceGroupTags')]"
+                                        }
+                                      + ALZWebhookServiceUri            = {
+                                          + value = "[parameters('ALZWebhookServiceUri')]"
+                                        }
+                                      + BYOActionGroup                  = {
+                                          + value = "[parameters('BYOActionGroup')]"
+                                        }
+                                      + BYOAlertProcessingRule          = {
+                                          + value = "[parameters('BYOAlertProcessingRule')]"
+                                        }
+                                    }
+                                  + template   = {
+                                      + "$schema"      = "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#"
+                                      + contentVersion = "1.0.0.0"
+                                      + parameters     = {
+                                          + ALZArmRoleId                    = {
+                                              + type = "array"
+                                            }
+                                          + ALZEventHubResourceId           = {
+                                              + type = "array"
+                                            }
+                                          + ALZFunctionResourceId           = {
+                                              + type = "string"
+                                            }
+                                          + ALZFunctionTriggerUrl           = {
+                                              + type = "String"
+                                            }
+                                          + ALZLogicappCallbackUrl          = {
+                                              + type = "String"
+                                            }
+                                          + ALZLogicappResourceId           = {
+                                              + type = "string"
+                                            }
+                                          + ALZMonitorActionGroupEmail      = {
+                                              + type = "Array"
+                                            }
+                                          + ALZMonitorResourceGroupLocation = {
+                                              + type = "string"
+                                            }
+                                          + ALZMonitorResourceGroupName     = {
+                                              + type = "string"
+                                            }
+                                          + ALZMonitorResourceGroupTags     = {
+                                              + type = "object"
+                                            }
+                                          + ALZWebhookServiceUri            = {
+                                              + type = "Array"
+                                            }
+                                          + BYOActionGroup                  = {
+                                              + type = "array"
+                                            }
+                                          + BYOAlertProcessingRule          = {
+                                              + type = "String"
+                                            }
+                                        }
+                                      + resources      = [
+                                          + {
+                                              + apiVersion = "2021-04-01"
+                                              + location   = "[parameters('ALZMonitorResourceGroupLocation')]"
+                                              + name       = "[parameters('ALZMonitorResourceGroupName')]"
+                                              + tags       = "[parameters('ALZMonitorResourceGroupTags')]"
+                                              + type       = "Microsoft.Resources/resourceGroups"
+                                            },
+                                          + {
+                                              + apiVersion    = "2019-10-01"
+                                              + dependsOn     = [
+                                                  + "[concat('Microsoft.Resources/resourceGroups/', parameters('ALZMonitorResourceGroupName'))]",
+                                                ]
+                                              + name          = "SH-ActionGroupDeployment"
+                                              + properties    = {
+                                                  + mode       = "Incremental"
+                                                  + parameters = {
+                                                      + ALZArmRoleId                = {
+                                                          + value = "[parameters('ALZArmRoleId')]"
+                                                        }
+                                                      + ALZEventHubResourceId       = {
+                                                          + value = "[parameters('ALZEventHubResourceId')]"
+                                                        }
+                                                      + ALZFunctionResourceId       = {
+                                                          + value = "[parameters('ALZFunctionResourceId')]"
+                                                        }
+                                                      + ALZFunctionTriggerUrl       = {
+                                                          + value = "[parameters('ALZFunctionTriggerUrl')]"
+                                                        }
+                                                      + ALZLogicappCallbackUrl      = {
+                                                          + value = "[parameters('ALZLogicappCallbackUrl')]"
+                                                        }
+                                                      + ALZLogicappResourceId       = {
+                                                          + value = "[parameters('ALZLogicappResourceId')]"
+                                                        }
+                                                      + ALZMonitorActionGroupEmail  = {
+                                                          + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                                                        }
+                                                      + ALZMonitorResourceGroupName = {
+                                                          + value = "[parameters('ALZMonitorResourceGroupName')]"
+                                                        }
+                                                      + ALZWebhookServiceUri        = {
+                                                          + value = "[parameters('ALZWebhookServiceUri')]"
+                                                        }
+                                                      + BYOActionGroup              = {
+                                                          + value = "[parameters('BYOActionGroup')]"
+                                                        }
+                                                      + BYOAlertProcessingRule      = {
+                                                          + value = "[parameters('BYOAlertProcessingRule')]"
+                                                        }
+                                                    }
+                                                  + template   = {
+                                                      + "$schema"      = "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#"
+                                                      + contentVersion = "1.0.0.0"
+                                                      + parameters     = {
+                                                          + ALZArmRoleId                = {
+                                                              + type = "array"
+                                                            }
+                                                          + ALZEventHubResourceId       = {
+                                                              + type = "array"
+                                                            }
+                                                          + ALZFunctionResourceId       = {
+                                                              + type = "string"
+                                                            }
+                                                          + ALZFunctionTriggerUrl       = {
+                                                              + type = "string"
+                                                            }
+                                                          + ALZLogicappCallbackUrl      = {
+                                                              + type = "string"
+                                                            }
+                                                          + ALZLogicappResourceId       = {
+                                                              + type = "string"
+                                                            }
+                                                          + ALZMonitorActionGroupEmail  = {
+                                                              + type = "Array"
+                                                            }
+                                                          + ALZMonitorResourceGroupName = {
+                                                              + type = "string"
+                                                            }
+                                                          + ALZWebhookServiceUri        = {
+                                                              + type = "Array"
+                                                            }
+                                                          + BYOActionGroup              = {
+                                                              + type = "array"
+                                                            }
+                                                          + BYOAlertProcessingRule      = {
+                                                              + type = "String"
+                                                            }
+                                                        }
+                                                      + resources      = [
+                                                          + {
+                                                              + apiVersion = "2023-01-01"
+                                                              + condition  = "[empty(parameters('BYOActionGroup'))]"
+                                                              + location   = "Global"
+                                                              + name       = "[concat('ag-AMBA-SH-', subscription().displayName, '-001')]"
+                                                              + properties = {
+                                                                  + armRoleReceivers       = "[if(empty(parameters('ALZArmRoleId')), null(), variables('varArmRoleReceivers'))]"
+                                                                  + azureFunctionReceivers = "[if(empty(parameters('ALZFunctionResourceId')), null(), variables('varAzureFunctionReceivers'))]"
+                                                                  + emailReceivers         = "[if(empty(parameters('ALZMonitorActionGroupEmail')), null(), variables('varEmailReceivers'))]"
+                                                                  + enabled                = true
+                                                                  + eventHubReceivers      = "[if(empty(parameters('ALZEventHubResourceId')), null(), variables('varEventHubReceivers'))]"
+                                                                  + groupShortName         = "SH-ActGrp"
+                                                                  + logicAppReceivers      = "[if(empty(parameters('ALZLogicappResourceId')), null(), variables('varLogicAppReceivers'))]"
+                                                                  + webhookReceivers       = "[if(empty(parameters('ALZWebhookServiceUri')), null(), variables('varWebhookReceivers'))]"
+                                                                }
+                                                              + tags       = {
+                                                                  + _deployed_by_amba = true
+                                                                }
+                                                              + type       = "Microsoft.Insights/actionGroups"
+                                                            },
+                                                        ]
+                                                      + variables      = {}
+                                                    }
+                                                }
+                                              + resourceGroup = "[parameters('ALZMonitorResourceGroupName')]"
+                                              + type          = "Microsoft.Resources/deployments"
+                                            },
+                                        ]
+                                      + variables      = {
+                                          + copy                      = [
+                                              + {
+                                                  + count = "[length(parameters('ALZMonitorActionGroupEmail'))]"
+                                                  + input = {
+                                                      + emailAddress         = "[trim(parameters('ALZMonitorActionGroupEmail')[copyIndex('varEmailReceivers')])]"
+                                                      + name                 = "[concat('AlzMail-', indexOf(parameters('ALZMonitorActionGroupEmail'), parameters('ALZMonitorActionGroupEmail')[copyIndex('varEmailReceivers')]))]"
+                                                      + useCommonAlertSchema = true
+                                                    }
+                                                  + mode  = "serial"
+                                                  + name  = "varEmailReceivers"
+                                                },
+                                              + {
+                                                  + count = "[length(parameters('ALZArmRoleId'))]"
+                                                  + input = {
+                                                      + name                 = "[concat('AlzARM-', indexOf(parameters('ALZArmRoleId'), parameters('ALZArmRoleId')[copyIndex('varArmRoleReceivers')]))]"
+                                                      + roleId               = "[trim(parameters('ALZArmRoleId')[copyIndex('varArmRoleReceivers')])]"
+                                                      + useCommonAlertSchema = true
+                                                    }
+                                                  + mode  = "serial"
+                                                  + name  = "varArmRoleReceivers"
+                                                },
+                                              + {
+                                                  + count = "[length(parameters('ALZEventHubResourceId'))]"
+                                                  + input = {
+                                                      + eventHubName         = "[if(empty(parameters('ALZEventHubResourceId')), null(), split(trim(parameters('ALZEventHubResourceId')[copyIndex('varEventHubReceivers')]),'/')[10])]"
+                                                      + eventHubNameSpace    = "[if(empty(parameters('ALZEventHubResourceId')), null(), split(trim(parameters('ALZEventHubResourceId')[copyIndex('varEventHubReceivers')]),'/')[8])]"
+                                                      + name                 = "[concat('AlzEH-', indexOf(parameters('ALZEventHubResourceId'), parameters('ALZEventHubResourceId')[copyIndex('varEventHubReceivers')]))]"
+                                                      + subscriptionId       = "[if(empty(parameters('ALZEventHubResourceId')), null(), split(trim(parameters('ALZEventHubResourceId')[copyIndex('varEventHubReceivers')]),'/')[2])]"
+                                                      + tenantId             = "[subscription().tenantId]"
+                                                      + useCommonAlertSchema = true
+                                                    }
+                                                  + mode  = "serial"
+                                                  + name  = "varEventHubReceivers"
+                                                },
+                                              + {
+                                                  + count = "[length(parameters('ALZWebhookServiceUri'))]"
+                                                  + input = {
+                                                      + identifierUri        = "null()"
+                                                      + name                 = "[concat('AlzWh-', indexOf(parameters('ALZWebhookServiceUri'), parameters('ALZWebhookServiceUri')[copyIndex('varWebhookReceivers')]))]"
+                                                      + objectId             = "null()"
+                                                      + serviceUri           = "[trim(parameters('ALZWebhookServiceUri')[copyIndex('varWebhookReceivers')])]"
+                                                      + tenantId             = "null()"
+                                                      + useAadAuth           = "false"
+                                                      + useCommonAlertSchema = true
+                                                    }
+                                                  + mode  = "serial"
+                                                  + name  = "varWebhookReceivers"
+                                                },
+                                            ]
+                                          + varAzureFunctionReceivers = [
+                                              + {
+                                                  + functionAppResourceId = "[if(empty(parameters('ALZFunctionResourceId')), null(), split(trim(parameters('ALZFunctionResourceId')),'/functions/')[0])]"
+                                                  + functionName          = "[if(empty(parameters('ALZFunctionResourceId')), null(), split(trim(parameters('ALZFunctionResourceId')),'/')[10])]"
+                                                  + httpTriggerUrl        = "[if(empty(parameters('ALZFunctionTriggerUrl')), null(), trim(parameters('ALZFunctionTriggerUrl')))]"
+                                                  + name                  = "AlzFa-0"
+                                                  + useCommonAlertSchema  = true
+                                                },
+                                            ]
+                                          + varLogicAppReceivers      = [
+                                              + {
+                                                  + callbackUrl          = "[if(empty(parameters('ALZLogicappCallbackUrl')), null(), trim(parameters('ALZLogicappCallbackUrl')))]"
+                                                  + name                 = "AlzLA-0"
+                                                  + resourceId           = "[if(empty(parameters('ALZLogicappResourceId')), null(), trim(parameters('ALZLogicappResourceId')))]"
+                                                  + useCommonAlertSchema = true
+                                                },
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                          + deploymentScope    = "subscription"
+                          + existenceCondition = {
+                              + allOf = [
+                                  + {
+                                      + equals = true
+                                      + value  = "[empty(parameters('BYOActionGroup'))]"
+                                    },
+                                  + {
+                                      + equals = "SH-ActGrp"
+                                      + field  = "Microsoft.Insights/actionGroups/groupShortName"
+                                    },
+                                ]
+                            }
+                          + existenceScope     = "resourceGroup"
+                          + resourceGroupName  = "[parameters('ALZMonitorResourceGroupName')]"
+                          + roleDefinitionIds  = [
+                              + "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c",
+                            ]
+                          + type               = "Microsoft.Insights/actionGroups"
+                        }
+                      + effect  = "deployIfNotExists"
+                    }
+                }
+              + policyType  = "Custom"
+            }
+        }
+      + id                        = (known after apply)
+      + ignore_casing             = false
+      + ignore_missing_property   = true
+      + ignore_null_property      = false
+      + name                      = "Deploy_ServiceHealth_ActionGroups"
+      + output                    = (known after apply)
+      + parent_id                 = "/providers/Microsoft.Management/managementGroups/germanium"
+      + retry                     = {
+          + error_message_regex  = [
+              + "AuthorizationFailed",
+            ]
+          + interval_seconds     = 10
+          + max_interval_seconds = 180
+          + multiplier           = 1.5
+          + randomization_factor = 0.5
+        }
+      + schema_validation_enabled = true
+      + sensitive_body            = (write-only attribute)
+      + type                      = "Microsoft.Authorization/policyDefinitions@2023-04-01"
+
+      + timeouts {
+          + create = "15m"
+          + delete = "5m"
+          + read   = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_activitylog_ResourceHealth_Unhealthy_Alert"] will be created
+  + resource "azapi_resource" "policy_definitions" {
+      + body                      = {
+          + properties = {
+              + description = "Policy to audit/deploy Resource Health Unhealthy Alert"
+              + displayName = "Deploy Azure Monitor Baseline Alerts (AMBA-ALZ) - Resource Health Unhealthy Alert"
+              + metadata    = {
+                  + _deployed_by_amba    = "True"
+                  + alzCloudEnvironments = [
+                      + "AzureCloud",
+                    ]
+                  + category             = "Monitoring"
+                  + source               = "https://github.com/Azure/azure-monitor-baseline-alerts/"
+                  + version              = "1.3.0"
+                }
+              + mode        = "All"
+              + parameters  = {
+                  + BYOActionGroup             = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "The Resource IDs of existing Action Groups currently deployed in the environment."
+                          + displayName = "Customer defined Action Group Resource IDs"
+                        }
+                      + type         = "array"
+                    }
+                  + MonitorDisableTagName      = {
+                      + defaultValue = "MonitorDisable"
+                      + metadata     = {
+                          + description = "Tag name to disable monitoring. Set to true if monitoring should be disabled"
+                          + displayName = "ALZ Monitoring disabled tag name"
+                        }
+                      + type         = "String"
+                    }
+                  + MonitorDisableTagValues    = {
+                      + defaultValue = [
+                          + "true",
+                          + "Test",
+                          + "Dev",
+                          + "Sandbox",
+                        ]
+                      + metadata     = {
+                          + description = "Tag value(s) used to disable monitoring at the resource level. Set to true if monitoring should be disabled."
+                          + displayName = "ALZ Monitoring disabled tag values(s)"
+                        }
+                      + type         = "Array"
+                    }
+                  + alertResourceGroupLocation = {
+                      + defaultValue = "centralus"
+                      + metadata     = {
+                          + description = "Location of the Resource group the alert is placed in"
+                          + displayName = "Resource Group Location"
+                        }
+                      + type         = "String"
+                    }
+                  + alertResourceGroupName     = {
+                      + defaultValue = "rg-amba-monitoring-001"
+                      + metadata     = {
+                          + description = "Resource group the alert is placed in"
+                          + displayName = "Resource Group Name"
+                        }
+                      + type         = "String"
+                    }
+                  + alertResourceGroupTags     = {
+                      + defaultValue = {
+                          + _deployed_by_amba = true
+                        }
+                      + metadata     = {
+                          + description = "Tags on the Resource group the alert is placed in"
+                          + displayName = "Resource Group Tags"
+                        }
+                      + type         = "Object"
+                    }
+                  + effect                     = {
+                      + allowedValues = [
+                          + "deployIfNotExists",
+                          + "disabled",
+                        ]
+                      + defaultValue  = "disabled"
+                      + metadata      = {
+                          + description = "Effect of the policy"
+                          + displayName = "Effect"
+                        }
+                      + type          = "String"
+                    }
+                  + enabled                    = {
+                      + allowedValues = [
+                          + "true",
+                          + "false",
+                        ]
+                      + defaultValue  = "true"
+                      + metadata      = {
+                          + description = "Alert state for the alert"
+                          + displayName = "Alert State"
+                        }
+                      + type          = "String"
+                    }
+                }
+              + policyRule  = {
+                  + if   = {
+                      + allOf = [
+                          + {
+                              + equals = "Microsoft.Resources/subscriptions"
+                              + field  = "type"
+                            },
+                          + {
+                              + field = "[concat('tags[', parameters('MonitorDisableTagName'), ']')]"
+                              + notIn = "[parameters('MonitorDisableTagValues')]"
+                            },
+                        ]
+                    }
+                  + then = {
+                      + details = {
+                          + deployment         = {
+                              + location   = "northeurope"
+                              + properties = {
+                                  + mode       = "incremental"
+                                  + parameters = {
+                                      + BYOActionGroup             = {
+                                          + value = "[parameters('BYOActionGroup')]"
+                                        }
+                                      + alertResourceGroupLocation = {
+                                          + value = "[parameters('alertResourceGroupLocation')]"
+                                        }
+                                      + alertResourceGroupName     = {
+                                          + value = "[parameters('alertResourceGroupName')]"
+                                        }
+                                      + alertResourceGroupTags     = {
+                                          + value = "[parameters('alertResourceGroupTags')]"
+                                        }
+                                      + enabled                    = {
+                                          + value = "[parameters('enabled')]"
+                                        }
+                                    }
+                                  + template   = {
+                                      + "$schema"      = "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#"
+                                      + contentVersion = "1.0.0.0"
+                                      + parameters     = {
+                                          + BYOActionGroup             = {
+                                              + type = "array"
+                                            }
+                                          + alertResourceGroupLocation = {
+                                              + type = "string"
+                                            }
+                                          + alertResourceGroupName     = {
+                                              + type = "string"
+                                            }
+                                          + alertResourceGroupTags     = {
+                                              + type = "object"
+                                            }
+                                          + enabled                    = {
+                                              + type = "string"
+                                            }
+                                        }
+                                      + resources      = [
+                                          + {
+                                              + apiVersion = "2021-04-01"
+                                              + location   = "[parameters('alertResourceGroupLocation')]"
+                                              + name       = "[parameters('alertResourceGroupName')]"
+                                              + tags       = "[parameters('alertResourceGroupTags')]"
+                                              + type       = "Microsoft.Resources/resourceGroups"
+                                            },
+                                          + {
+                                              + apiVersion    = "2019-10-01"
+                                              + dependsOn     = [
+                                                  + "[resourceId('Microsoft.Resources/resourceGroups', parameters('alertResourceGroupName'))]",
+                                                ]
+                                              + name          = "ResourceHealthAlert"
+                                              + properties    = {
+                                                  + mode       = "Incremental"
+                                                  + parameters = {
+                                                      + BYOActionGroup         = {
+                                                          + value = "[parameters('BYOActionGroup')]"
+                                                        }
+                                                      + alertResourceGroupName = {
+                                                          + value = "[parameters('alertResourceGroupName')]"
+                                                        }
+                                                      + enabled                = {
+                                                          + value = "[parameters('enabled')]"
+                                                        }
+                                                    }
+                                                  + template   = {
+                                                      + "$schema"      = "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#"
+                                                      + contentVersion = "1.0.0.0"
+                                                      + parameters     = {
+                                                          + BYOActionGroup         = {
+                                                              + type = "array"
+                                                            }
+                                                          + alertResourceGroupName = {
+                                                              + type = "string"
+                                                            }
+                                                          + enabled                = {
+                                                              + type = "string"
+                                                            }
+                                                        }
+                                                      + resources      = [
+                                                          + {
+                                                              + apiVersion = "2020-10-01"
+                                                              + location   = "global"
+                                                              + name       = "ResourceHealthUnhealthyAlert"
+                                                              + properties = {
+                                                                  + actions     = {
+                                                                      + actionGroups = "[if(empty(parameters('BYOActionGroup')), array(createObject('actionGroupId', concat(subscription().Id, '/resourceGroups/', parameters('alertResourceGroupName'), '/providers/microsoft.insights/actionGroups/', 'ag-AMBA-SH-', subscription().displayName, '-001'))), variables('varActionGroupIds'))]"
+                                                                    }
+                                                                  + condition   = {
+                                                                      + allOf = [
+                                                                          + {
+                                                                              + equals = "ResourceHealth"
+                                                                              + field  = "category"
+                                                                            },
+                                                                          + {
+                                                                              + anyOf = [
+                                                                                  + {
+                                                                                      + equals = "PlatformInitiated"
+                                                                                      + field  = "properties.cause"
+                                                                                    },
+                                                                                  + {
+                                                                                      + equals = "UserInitiated"
+                                                                                      + field  = "properties.cause"
+                                                                                    },
+                                                                                ]
+                                                                            },
+                                                                          + {
+                                                                              + anyOf = [
+                                                                                  + {
+                                                                                      + equals = "Degraded"
+                                                                                      + field  = "properties.currentHealthStatus"
+                                                                                    },
+                                                                                  + {
+                                                                                      + equals = "Unavailable"
+                                                                                      + field  = "properties.currentHealthStatus"
+                                                                                    },
+                                                                                ]
+                                                                            },
+                                                                        ]
+                                                                    }
+                                                                  + description = "Resource Health Unhealthy Alert"
+                                                                  + enabled     = "[parameters('enabled')]"
+                                                                  + parameters  = {
+                                                                      + enabled = {
+                                                                          + value = "[parameters('enabled')]"
+                                                                        }
+                                                                    }
+                                                                  + scopes      = [
+                                                                      + "[subscription().id]",
+                                                                    ]
+                                                                }
+                                                              + tags       = {
+                                                                  + _deployed_by_amba = true
+                                                                }
+                                                              + type       = "microsoft.insights/activityLogAlerts"
+                                                            },
+                                                        ]
+                                                      + variables      = {}
+                                                    }
+                                                }
+                                              + resourceGroup = "[parameters('alertResourceGroupName')]"
+                                              + type          = "Microsoft.Resources/deployments"
+                                            },
+                                        ]
+                                      + variables      = {
+                                          + copy = [
+                                              + {
+                                                  + count = "[length(parameters('BYOActionGroup'))]"
+                                                  + input = {
+                                                      + actionGroupId = "[trim(parameters('BYOActionGroup')[copyIndex('varActionGroupIds')])]"
+                                                    }
+                                                  + mode  = "serial"
+                                                  + name  = "varActionGroupIds"
+                                                },
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                          + deploymentScope    = "subscription"
+                          + existenceCondition = {
+                              + allOf = [
+                                  + {
+                                      + equals = "[parameters('enabled')]"
+                                      + field  = "Microsoft.Insights/ActivityLogAlerts/enabled"
+                                    },
+                                  + {
+                                      + anyOf = [
+                                          + {
+                                              + allOf = [
+                                                  + {
+                                                      + equals = true
+                                                      + value  = "[empty(parameters('BYOActionGroup'))]"
+                                                    },
+                                                  + {
+                                                      + contains = "ag-AMBA-SH-"
+                                                      + field    = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*].actionGroupId"
+                                                    },
+                                                ]
+                                            },
+                                          + {
+                                              + allOf = [
+                                                  + {
+                                                      + equals = false
+                                                      + value  = "[empty(parameters('BYOActionGroup'))]"
+                                                    },
+                                                  + {
+                                                      + count           = {
+                                                          + field = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*]"
+                                                          + where = {
+                                                              + anyOf = [
+                                                                  + {
+                                                                      + field = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*].actionGroupId"
+                                                                      + in    = "[parameters('BYOActionGroup')]"
+                                                                    },
+                                                                ]
+                                                            }
+                                                        }
+                                                      + greaterOrEquals = 1
+                                                    },
+                                                ]
+                                            },
+                                        ]
+                                    },
+                                  + {
+                                      + count  = {
+                                          + field = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*]"
+                                          + where = {
+                                              + anyOf = [
+                                                  + {
+                                                      + allOf = [
+                                                          + {
+                                                              + equals = "category"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].field"
+                                                            },
+                                                          + {
+                                                              + equals = "ResourceHealth"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].equals"
+                                                            },
+                                                        ]
+                                                    },
+                                                ]
+                                            }
+                                        }
+                                      + equals = 1
+                                    },
+                                ]
+                            }
+                          + existenceScope     = "resourceGroup"
+                          + resourceGroupName  = "[parameters('alertResourceGroupName')]"
+                          + roleDefinitionIds  = [
+                              + "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c",
+                            ]
+                          + type               = "Microsoft.Insights/activityLogAlerts"
+                        }
+                      + effect  = "[parameters('effect')]"
+                    }
+                }
+              + policyType  = "Custom"
+            }
+        }
+      + id                        = (known after apply)
+      + ignore_casing             = false
+      + ignore_missing_property   = true
+      + ignore_null_property      = false
+      + name                      = "Deploy_activitylog_ResourceHealth_Unhealthy_Alert"
+      + output                    = (known after apply)
+      + parent_id                 = "/providers/Microsoft.Management/managementGroups/germanium"
+      + retry                     = {
+          + error_message_regex  = [
+              + "AuthorizationFailed",
+            ]
+          + interval_seconds     = 10
+          + max_interval_seconds = 180
+          + multiplier           = 1.5
+          + randomization_factor = 0.5
+        }
+      + schema_validation_enabled = true
+      + sensitive_body            = (write-only attribute)
+      + type                      = "Microsoft.Authorization/policyDefinitions@2023-04-01"
+
+      + timeouts {
+          + create = "15m"
+          + delete = "5m"
+          + read   = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_activitylog_ServiceHealth_HealthAdvisory"] will be created
+  + resource "azapi_resource" "policy_definitions" {
+      + body                      = {
+          + properties = {
+              + description = "Policy to audit/deploy Service Health Advisory Alert"
+              + displayName = "Deploy Azure Monitor Baseline Alerts (AMBA-ALZ) - Service Health Advisory Alert"
+              + metadata    = {
+                  + _deployed_by_amba    = "True"
+                  + alzCloudEnvironments = [
+                      + "AzureCloud",
+                    ]
+                  + category             = "Monitoring"
+                  + source               = "https://github.com/Azure/azure-monitor-baseline-alerts/"
+                  + version              = "1.4.0"
+                }
+              + mode        = "All"
+              + parameters  = {
+                  + ALZMonitorActionGroupEmail = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Email addresses to send alerts to"
+                          + displayName = "Action Group Email Addresses"
+                        }
+                      + type         = "Array"
+                    }
+                  + BYOActionGroup             = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "The Resource IDs of existing Action Groups currently deployed in the environment."
+                          + displayName = "Customer defined Action Group Resource IDs"
+                        }
+                      + type         = "array"
+                    }
+                  + MonitorDisableTagName      = {
+                      + defaultValue = "MonitorDisable"
+                      + metadata     = {
+                          + description = "Tag name to disable monitoring. Set to true if monitoring should be disabled"
+                          + displayName = "ALZ Monitoring disabled tag name"
+                        }
+                      + type         = "String"
+                    }
+                  + MonitorDisableTagValues    = {
+                      + defaultValue = [
+                          + "true",
+                          + "Test",
+                          + "Dev",
+                          + "Sandbox",
+                        ]
+                      + metadata     = {
+                          + description = "Tag value(s) used to disable monitoring at the resource level. Set to true if monitoring should be disabled."
+                          + displayName = "ALZ Monitoring disabled tag values(s)"
+                        }
+                      + type         = "Array"
+                    }
+                  + alertResourceGroupLocation = {
+                      + defaultValue = "centralus"
+                      + metadata     = {
+                          + description = "Location of the Resource group the alert is placed in"
+                          + displayName = "Resource Group Location"
+                        }
+                      + type         = "String"
+                    }
+                  + alertResourceGroupName     = {
+                      + defaultValue = "rg-amba-monitoring-001"
+                      + metadata     = {
+                          + description = "Resource group the alert is placed in"
+                          + displayName = "Resource Group Name"
+                        }
+                      + type         = "String"
+                    }
+                  + alertResourceGroupTags     = {
+                      + defaultValue = {
+                          + _deployed_by_amba = true
+                        }
+                      + metadata     = {
+                          + description = "Tags on the Resource group the alert is placed in"
+                          + displayName = "Resource Group Tags"
+                        }
+                      + type         = "Object"
+                    }
+                  + effect                     = {
+                      + allowedValues = [
+                          + "deployIfNotExists",
+                          + "disabled",
+                        ]
+                      + defaultValue  = "disabled"
+                      + metadata      = {
+                          + description = "Effect of the policy"
+                          + displayName = "Effect"
+                        }
+                      + type          = "String"
+                    }
+                  + enabled                    = {
+                      + allowedValues = [
+                          + "true",
+                          + "false",
+                        ]
+                      + defaultValue  = "true"
+                      + metadata      = {
+                          + description = "Alert state for the alert"
+                          + displayName = "Alert State"
+                        }
+                      + type          = "String"
+                    }
+                }
+              + policyRule  = {
+                  + if   = {
+                      + allOf = [
+                          + {
+                              + equals = "Microsoft.Resources/subscriptions"
+                              + field  = "type"
+                            },
+                          + {
+                              + field = "[concat('tags[', parameters('MonitorDisableTagName'), ']')]"
+                              + notIn = "[parameters('MonitorDisableTagValues')]"
+                            },
+                        ]
+                    }
+                  + then = {
+                      + details = {
+                          + deployment         = {
+                              + location   = "northeurope"
+                              + properties = {
+                                  + mode       = "incremental"
+                                  + parameters = {
+                                      + ALZMonitorActionGroupEmail = {
+                                          + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                                        }
+                                      + BYOActionGroup             = {
+                                          + value = "[parameters('BYOActionGroup')]"
+                                        }
+                                      + alertResourceGroupLocation = {
+                                          + value = "[parameters('alertResourceGroupLocation')]"
+                                        }
+                                      + alertResourceGroupName     = {
+                                          + value = "[parameters('alertResourceGroupName')]"
+                                        }
+                                      + alertResourceGroupTags     = {
+                                          + value = "[parameters('alertResourceGroupTags')]"
+                                        }
+                                      + enabled                    = {
+                                          + value = "[parameters('enabled')]"
+                                        }
+                                    }
+                                  + template   = {
+                                      + "$schema"      = "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#"
+                                      + contentVersion = "1.0.0.0"
+                                      + parameters     = {
+                                          + ALZMonitorActionGroupEmail = {
+                                              + type = "Array"
+                                            }
+                                          + BYOActionGroup             = {
+                                              + type = "array"
+                                            }
+                                          + alertResourceGroupLocation = {
+                                              + type = "string"
+                                            }
+                                          + alertResourceGroupName     = {
+                                              + type = "string"
+                                            }
+                                          + alertResourceGroupTags     = {
+                                              + type = "object"
+                                            }
+                                          + enabled                    = {
+                                              + type = "string"
+                                            }
+                                        }
+                                      + resources      = [
+                                          + {
+                                              + apiVersion = "2021-04-01"
+                                              + location   = "[parameters('alertResourceGroupLocation')]"
+                                              + name       = "[parameters('alertResourceGroupName')]"
+                                              + tags       = "[parameters('alertResourceGroupTags')]"
+                                              + type       = "Microsoft.Resources/resourceGroups"
+                                            },
+                                          + {
+                                              + apiVersion    = "2019-10-01"
+                                              + dependsOn     = [
+                                                  + "[resourceId('Microsoft.Resources/resourceGroups', parameters('alertResourceGroupName'))]",
+                                                ]
+                                              + name          = "ServiceHealthHealth"
+                                              + properties    = {
+                                                  + mode       = "Incremental"
+                                                  + parameters = {
+                                                      + ALZMonitorActionGroupEmail = {
+                                                          + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                                                        }
+                                                      + BYOActionGroup             = {
+                                                          + value = "[parameters('BYOActionGroup')]"
+                                                        }
+                                                      + alertResourceGroupName     = {
+                                                          + value = "[parameters('alertResourceGroupName')]"
+                                                        }
+                                                      + enabled                    = {
+                                                          + value = "[parameters('enabled')]"
+                                                        }
+                                                    }
+                                                  + template   = {
+                                                      + "$schema"      = "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#"
+                                                      + contentVersion = "1.0.0.0"
+                                                      + parameters     = {
+                                                          + ALZMonitorActionGroupEmail = {
+                                                              + type = "Array"
+                                                            }
+                                                          + BYOActionGroup             = {
+                                                              + type = "array"
+                                                            }
+                                                          + alertResourceGroupName     = {
+                                                              + type = "string"
+                                                            }
+                                                          + enabled                    = {
+                                                              + type = "string"
+                                                            }
+                                                        }
+                                                      + resources      = [
+                                                          + {
+                                                              + apiVersion = "2020-10-01"
+                                                              + location   = "Global"
+                                                              + name       = "ServiceHealthAdvisoryEvent"
+                                                              + properties = {
+                                                                  + actions     = {
+                                                                      + actionGroups = "[if(empty(parameters('BYOActionGroup')), array(createObject('actionGroupId', concat(subscription().Id, '/resourceGroups/', parameters('alertResourceGroupName'), '/providers/microsoft.insights/actionGroups/', 'ag-AMBA-SH-', subscription().displayName, '-001'))), variables('varActionGroupIds'))]"
+                                                                    }
+                                                                  + condition   = {
+                                                                      + allOf = [
+                                                                          + {
+                                                                              + equals = "ServiceHealth"
+                                                                              + field  = "category"
+                                                                            },
+                                                                          + {
+                                                                              + equals = "ActionRequired"
+                                                                              + field  = "properties.incidentType"
+                                                                            },
+                                                                        ]
+                                                                    }
+                                                                  + description = "Service Health Advisory Alert"
+                                                                  + enabled     = "[parameters('enabled')]"
+                                                                  + parameters  = {
+                                                                      + enabled = {
+                                                                          + value = "[parameters('enabled')]"
+                                                                        }
+                                                                    }
+                                                                  + scopes      = [
+                                                                      + "[subscription().id]",
+                                                                    ]
+                                                                }
+                                                              + tags       = {
+                                                                  + _deployed_by_amba = true
+                                                                }
+                                                              + type       = "microsoft.insights/activityLogAlerts"
+                                                            },
+                                                        ]
+                                                      + variables      = {}
+                                                    }
+                                                }
+                                              + resourceGroup = "[parameters('alertResourceGroupName')]"
+                                              + type          = "Microsoft.Resources/deployments"
+                                            },
+                                        ]
+                                      + variables      = {
+                                          + copy = [
+                                              + {
+                                                  + count = "[length(parameters('BYOActionGroup'))]"
+                                                  + input = {
+                                                      + actionGroupId = "[trim(parameters('BYOActionGroup')[copyIndex('varActionGroupIds')])]"
+                                                    }
+                                                  + mode  = "serial"
+                                                  + name  = "varActionGroupIds"
+                                                },
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                          + deploymentScope    = "subscription"
+                          + existenceCondition = {
+                              + allOf = [
+                                  + {
+                                      + equals = "[parameters('enabled')]"
+                                      + field  = "Microsoft.Insights/ActivityLogAlerts/enabled"
+                                    },
+                                  + {
+                                      + anyOf = [
+                                          + {
+                                              + allOf = [
+                                                  + {
+                                                      + equals = true
+                                                      + value  = "[empty(parameters('BYOActionGroup'))]"
+                                                    },
+                                                  + {
+                                                      + contains = "ag-AMBA-SH-"
+                                                      + field    = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*].actionGroupId"
+                                                    },
+                                                ]
+                                            },
+                                          + {
+                                              + allOf = [
+                                                  + {
+                                                      + equals = false
+                                                      + value  = "[empty(parameters('BYOActionGroup'))]"
+                                                    },
+                                                  + {
+                                                      + count           = {
+                                                          + field = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*]"
+                                                          + where = {
+                                                              + anyOf = [
+                                                                  + {
+                                                                      + field = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*].actionGroupId"
+                                                                      + in    = "[parameters('BYOActionGroup')]"
+                                                                    },
+                                                                ]
+                                                            }
+                                                        }
+                                                      + greaterOrEquals = 1
+                                                    },
+                                                ]
+                                            },
+                                        ]
+                                    },
+                                  + {
+                                      + count  = {
+                                          + field = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*]"
+                                          + where = {
+                                              + anyOf = [
+                                                  + {
+                                                      + allOf = [
+                                                          + {
+                                                              + equals = "category"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].field"
+                                                            },
+                                                          + {
+                                                              + equals = "ServiceHealth"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].equals"
+                                                            },
+                                                        ]
+                                                    },
+                                                  + {
+                                                      + allOf = [
+                                                          + {
+                                                              + equals = "properties.incidentType"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].field"
+                                                            },
+                                                          + {
+                                                              + equals = "ActionRequired"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].equals"
+                                                            },
+                                                        ]
+                                                    },
+                                                ]
+                                            }
+                                        }
+                                      + equals = 2
+                                    },
+                                ]
+                            }
+                          + existenceScope     = "resourceGroup"
+                          + resourceGroupName  = "[parameters('alertResourceGroupName')]"
+                          + roleDefinitionIds  = [
+                              + "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c",
+                            ]
+                          + type               = "Microsoft.Insights/activityLogAlerts"
+                        }
+                      + effect  = "[parameters('effect')]"
+                    }
+                }
+              + policyType  = "Custom"
+            }
+        }
+      + id                        = (known after apply)
+      + ignore_casing             = false
+      + ignore_missing_property   = true
+      + ignore_null_property      = false
+      + name                      = "Deploy_activitylog_ServiceHealth_HealthAdvisory"
+      + output                    = (known after apply)
+      + parent_id                 = "/providers/Microsoft.Management/managementGroups/germanium"
+      + retry                     = {
+          + error_message_regex  = [
+              + "AuthorizationFailed",
+            ]
+          + interval_seconds     = 10
+          + max_interval_seconds = 180
+          + multiplier           = 1.5
+          + randomization_factor = 0.5
+        }
+      + schema_validation_enabled = true
+      + sensitive_body            = (write-only attribute)
+      + type                      = "Microsoft.Authorization/policyDefinitions@2023-04-01"
+
+      + timeouts {
+          + create = "15m"
+          + delete = "5m"
+          + read   = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_activitylog_ServiceHealth_Incident"] will be created
+  + resource "azapi_resource" "policy_definitions" {
+      + body                      = {
+          + properties = {
+              + description = "Policy to audit/deploy Service Health Incident Alert"
+              + displayName = "Deploy Azure Monitor Baseline Alerts (AMBA-ALZ) - Service Health Incident Alert"
+              + metadata    = {
+                  + _deployed_by_amba    = "True"
+                  + alzCloudEnvironments = [
+                      + "AzureCloud",
+                    ]
+                  + category             = "Monitoring"
+                  + source               = "https://github.com/Azure/azure-monitor-baseline-alerts/"
+                  + version              = "1.4.0"
+                }
+              + mode        = "All"
+              + parameters  = {
+                  + ALZMonitorActionGroupEmail = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Email addresses to send alerts to"
+                          + displayName = "Action Group Email Addresses"
+                        }
+                      + type         = "Array"
+                    }
+                  + BYOActionGroup             = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "The Resource IDs of existing Action Groups currently deployed in the environment."
+                          + displayName = "Customer defined Action Group Resource IDs"
+                        }
+                      + type         = "array"
+                    }
+                  + MonitorDisableTagName      = {
+                      + defaultValue = "MonitorDisable"
+                      + metadata     = {
+                          + description = "Tag name to disable monitoring. Set to true if monitoring should be disabled"
+                          + displayName = "ALZ Monitoring disabled tag name"
+                        }
+                      + type         = "String"
+                    }
+                  + MonitorDisableTagValues    = {
+                      + defaultValue = [
+                          + "true",
+                          + "Test",
+                          + "Dev",
+                          + "Sandbox",
+                        ]
+                      + metadata     = {
+                          + description = "Tag value(s) used to disable monitoring at the resource level. Set to true if monitoring should be disabled."
+                          + displayName = "ALZ Monitoring disabled tag values(s)"
+                        }
+                      + type         = "Array"
+                    }
+                  + alertResourceGroupLocation = {
+                      + defaultValue = "centralus"
+                      + metadata     = {
+                          + description = "Location of the Resource group the alert is placed in"
+                          + displayName = "Resource Group Location"
+                        }
+                      + type         = "String"
+                    }
+                  + alertResourceGroupName     = {
+                      + defaultValue = "rg-amba-monitoring-001"
+                      + metadata     = {
+                          + description = "Resource group the alert is placed in"
+                          + displayName = "Resource Group Name"
+                        }
+                      + type         = "String"
+                    }
+                  + alertResourceGroupTags     = {
+                      + defaultValue = {
+                          + _deployed_by_amba = true
+                        }
+                      + metadata     = {
+                          + description = "Tags on the Resource group the alert is placed in"
+                          + displayName = "Resource Group Tags"
+                        }
+                      + type         = "Object"
+                    }
+                  + effect                     = {
+                      + allowedValues = [
+                          + "deployIfNotExists",
+                          + "disabled",
+                        ]
+                      + defaultValue  = "disabled"
+                      + metadata      = {
+                          + description = "Effect of the policy"
+                          + displayName = "Effect"
+                        }
+                      + type          = "String"
+                    }
+                  + enabled                    = {
+                      + allowedValues = [
+                          + "true",
+                          + "false",
+                        ]
+                      + defaultValue  = "true"
+                      + metadata      = {
+                          + description = "Alert state for the alert"
+                          + displayName = "Alert State"
+                        }
+                      + type          = "String"
+                    }
+                }
+              + policyRule  = {
+                  + if   = {
+                      + allOf = [
+                          + {
+                              + equals = "Microsoft.Resources/subscriptions"
+                              + field  = "type"
+                            },
+                          + {
+                              + field = "[concat('tags[', parameters('MonitorDisableTagName'), ']')]"
+                              + notIn = "[parameters('MonitorDisableTagValues')]"
+                            },
+                        ]
+                    }
+                  + then = {
+                      + details = {
+                          + deployment         = {
+                              + location   = "northeurope"
+                              + properties = {
+                                  + mode       = "incremental"
+                                  + parameters = {
+                                      + ALZMonitorActionGroupEmail = {
+                                          + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                                        }
+                                      + BYOActionGroup             = {
+                                          + value = "[parameters('BYOActionGroup')]"
+                                        }
+                                      + alertResourceGroupLocation = {
+                                          + value = "[parameters('alertResourceGroupLocation')]"
+                                        }
+                                      + alertResourceGroupName     = {
+                                          + value = "[parameters('alertResourceGroupName')]"
+                                        }
+                                      + alertResourceGroupTags     = {
+                                          + value = "[parameters('alertResourceGroupTags')]"
+                                        }
+                                      + enabled                    = {
+                                          + value = "[parameters('enabled')]"
+                                        }
+                                    }
+                                  + template   = {
+                                      + "$schema"      = "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#"
+                                      + contentVersion = "1.0.0.0"
+                                      + parameters     = {
+                                          + ALZMonitorActionGroupEmail = {
+                                              + type = "Array"
+                                            }
+                                          + BYOActionGroup             = {
+                                              + type = "array"
+                                            }
+                                          + alertResourceGroupLocation = {
+                                              + type = "string"
+                                            }
+                                          + alertResourceGroupName     = {
+                                              + type = "string"
+                                            }
+                                          + alertResourceGroupTags     = {
+                                              + type = "object"
+                                            }
+                                          + enabled                    = {
+                                              + type = "string"
+                                            }
+                                        }
+                                      + resources      = [
+                                          + {
+                                              + apiVersion = "2021-04-01"
+                                              + location   = "[parameters('alertResourceGroupLocation')]"
+                                              + name       = "[parameters('alertResourceGroupName')]"
+                                              + tags       = "[parameters('alertResourceGroupTags')]"
+                                              + type       = "Microsoft.Resources/resourceGroups"
+                                            },
+                                          + {
+                                              + apiVersion    = "2019-10-01"
+                                              + dependsOn     = [
+                                                  + "[resourceId('Microsoft.Resources/resourceGroups', parameters('alertResourceGroupName'))]",
+                                                ]
+                                              + name          = "ServiceHealthIncident"
+                                              + properties    = {
+                                                  + mode       = "Incremental"
+                                                  + parameters = {
+                                                      + ALZMonitorActionGroupEmail = {
+                                                          + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                                                        }
+                                                      + BYOActionGroup             = {
+                                                          + value = "[parameters('BYOActionGroup')]"
+                                                        }
+                                                      + alertResourceGroupName     = {
+                                                          + value = "[parameters('alertResourceGroupName')]"
+                                                        }
+                                                      + enabled                    = {
+                                                          + value = "[parameters('enabled')]"
+                                                        }
+                                                    }
+                                                  + template   = {
+                                                      + "$schema"      = "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#"
+                                                      + contentVersion = "1.0.0.0"
+                                                      + parameters     = {
+                                                          + ALZMonitorActionGroupEmail = {
+                                                              + type = "Array"
+                                                            }
+                                                          + BYOActionGroup             = {
+                                                              + type = "array"
+                                                            }
+                                                          + alertResourceGroupName     = {
+                                                              + type = "string"
+                                                            }
+                                                          + enabled                    = {
+                                                              + type = "string"
+                                                            }
+                                                        }
+                                                      + resources      = [
+                                                          + {
+                                                              + apiVersion = "2020-10-01"
+                                                              + location   = "global"
+                                                              + name       = "ServiceHealthIncident"
+                                                              + properties = {
+                                                                  + actions     = {
+                                                                      + actionGroups = "[if(empty(parameters('BYOActionGroup')), array(createObject('actionGroupId', concat(subscription().Id, '/resourceGroups/', parameters('alertResourceGroupName'), '/providers/microsoft.insights/actionGroups/', 'ag-AMBA-SH-', subscription().displayName, '-001'))), variables('varActionGroupIds'))]"
+                                                                    }
+                                                                  + condition   = {
+                                                                      + allOf = [
+                                                                          + {
+                                                                              + equals = "ServiceHealth"
+                                                                              + field  = "category"
+                                                                            },
+                                                                          + {
+                                                                              + equals = "Incident"
+                                                                              + field  = "properties.incidentType"
+                                                                            },
+                                                                        ]
+                                                                    }
+                                                                  + description = "Service Health Incident Alert"
+                                                                  + enabled     = "[parameters('enabled')]"
+                                                                  + parameters  = {
+                                                                      + enabled = {
+                                                                          + value = "[parameters('enabled')]"
+                                                                        }
+                                                                    }
+                                                                  + scopes      = [
+                                                                      + "[subscription().id]",
+                                                                    ]
+                                                                }
+                                                              + tags       = {
+                                                                  + _deployed_by_amba = true
+                                                                }
+                                                              + type       = "microsoft.insights/activityLogAlerts"
+                                                            },
+                                                        ]
+                                                      + variables      = {}
+                                                    }
+                                                }
+                                              + resourceGroup = "[parameters('alertResourceGroupName')]"
+                                              + type          = "Microsoft.Resources/deployments"
+                                            },
+                                        ]
+                                      + variables      = {
+                                          + copy = [
+                                              + {
+                                                  + count = "[length(parameters('BYOActionGroup'))]"
+                                                  + input = {
+                                                      + actionGroupId = "[trim(parameters('BYOActionGroup')[copyIndex('varActionGroupIds')])]"
+                                                    }
+                                                  + mode  = "serial"
+                                                  + name  = "varActionGroupIds"
+                                                },
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                          + deploymentScope    = "subscription"
+                          + existenceCondition = {
+                              + allOf = [
+                                  + {
+                                      + equals = "[parameters('enabled')]"
+                                      + field  = "Microsoft.Insights/ActivityLogAlerts/enabled"
+                                    },
+                                  + {
+                                      + anyOf = [
+                                          + {
+                                              + allOf = [
+                                                  + {
+                                                      + equals = true
+                                                      + value  = "[empty(parameters('BYOActionGroup'))]"
+                                                    },
+                                                  + {
+                                                      + contains = "ag-AMBA-SH-"
+                                                      + field    = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*].actionGroupId"
+                                                    },
+                                                ]
+                                            },
+                                          + {
+                                              + allOf = [
+                                                  + {
+                                                      + equals = false
+                                                      + value  = "[empty(parameters('BYOActionGroup'))]"
+                                                    },
+                                                  + {
+                                                      + count           = {
+                                                          + field = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*]"
+                                                          + where = {
+                                                              + anyOf = [
+                                                                  + {
+                                                                      + field = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*].actionGroupId"
+                                                                      + in    = "[parameters('BYOActionGroup')]"
+                                                                    },
+                                                                ]
+                                                            }
+                                                        }
+                                                      + greaterOrEquals = 1
+                                                    },
+                                                ]
+                                            },
+                                        ]
+                                    },
+                                  + {
+                                      + count  = {
+                                          + field = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*]"
+                                          + where = {
+                                              + anyOf = [
+                                                  + {
+                                                      + allOf = [
+                                                          + {
+                                                              + equals = "category"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].field"
+                                                            },
+                                                          + {
+                                                              + equals = "ServiceHealth"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].equals"
+                                                            },
+                                                        ]
+                                                    },
+                                                  + {
+                                                      + allOf = [
+                                                          + {
+                                                              + equals = "properties.incidentType"
+                                                              + field  = "microsoft.insights/activityLogAlerts/condition.allOf[*].field"
+                                                            },
+                                                          + {
+                                                              + equals = "Incident"
+                                                              + field  = "microsoft.insights/activityLogAlerts/condition.allOf[*].equals"
+                                                            },
+                                                        ]
+                                                    },
+                                                ]
+                                            }
+                                        }
+                                      + equals = 2
+                                    },
+                                ]
+                            }
+                          + existenceScope     = "resourcegroup"
+                          + resourceGroupName  = "[parameters('alertResourceGroupName')]"
+                          + roleDefinitionIds  = [
+                              + "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c",
+                            ]
+                          + type               = "Microsoft.Insights/activityLogAlerts"
+                        }
+                      + effect  = "[parameters('effect')]"
+                    }
+                }
+              + policyType  = "Custom"
+            }
+        }
+      + id                        = (known after apply)
+      + ignore_casing             = false
+      + ignore_missing_property   = true
+      + ignore_null_property      = false
+      + name                      = "Deploy_activitylog_ServiceHealth_Incident"
+      + output                    = (known after apply)
+      + parent_id                 = "/providers/Microsoft.Management/managementGroups/germanium"
+      + retry                     = {
+          + error_message_regex  = [
+              + "AuthorizationFailed",
+            ]
+          + interval_seconds     = 10
+          + max_interval_seconds = 180
+          + multiplier           = 1.5
+          + randomization_factor = 0.5
+        }
+      + schema_validation_enabled = true
+      + sensitive_body            = (write-only attribute)
+      + type                      = "Microsoft.Authorization/policyDefinitions@2023-04-01"
+
+      + timeouts {
+          + create = "15m"
+          + delete = "5m"
+          + read   = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_activitylog_ServiceHealth_Maintenance"] will be created
+  + resource "azapi_resource" "policy_definitions" {
+      + body                      = {
+          + properties = {
+              + description = "Policy to audit/deploy Service Health Maintenance Alert"
+              + displayName = "Deploy Azure Monitor Baseline Alerts (AMBA-ALZ) - Service Health Maintenance Alert"
+              + metadata    = {
+                  + _deployed_by_amba    = "True"
+                  + alzCloudEnvironments = [
+                      + "AzureCloud",
+                    ]
+                  + category             = "Monitoring"
+                  + source               = "https://github.com/Azure/azure-monitor-baseline-alerts/"
+                  + version              = "1.4.0"
+                }
+              + mode        = "All"
+              + parameters  = {
+                  + ALZMonitorActionGroupEmail = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Email addresses to send alerts to"
+                          + displayName = "Action Group Email Addresses"
+                        }
+                      + type         = "Array"
+                    }
+                  + BYOActionGroup             = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "The Resource IDs of existing Action Groups currently deployed in the environment."
+                          + displayName = "Customer defined Action Group Resource IDs"
+                        }
+                      + type         = "array"
+                    }
+                  + MonitorDisableTagName      = {
+                      + defaultValue = "MonitorDisable"
+                      + metadata     = {
+                          + description = "Tag name to disable monitoring. Set to true if monitoring should be disabled"
+                          + displayName = "ALZ Monitoring disabled tag name"
+                        }
+                      + type         = "String"
+                    }
+                  + MonitorDisableTagValues    = {
+                      + defaultValue = [
+                          + "true",
+                          + "Test",
+                          + "Dev",
+                          + "Sandbox",
+                        ]
+                      + metadata     = {
+                          + description = "Tag value(s) used to disable monitoring at the resource level. Set to true if monitoring should be disabled."
+                          + displayName = "ALZ Monitoring disabled tag values(s)"
+                        }
+                      + type         = "Array"
+                    }
+                  + alertResourceGroupLocation = {
+                      + defaultValue = "centralus"
+                      + metadata     = {
+                          + description = "Location of the Resource group the alert is placed in"
+                          + displayName = "Resource Group Location"
+                        }
+                      + type         = "String"
+                    }
+                  + alertResourceGroupName     = {
+                      + defaultValue = "rg-amba-monitoring-001"
+                      + metadata     = {
+                          + description = "Resource group the alert is placed in"
+                          + displayName = "Resource Group Name"
+                        }
+                      + type         = "String"
+                    }
+                  + alertResourceGroupTags     = {
+                      + defaultValue = {
+                          + _deployed_by_amba = true
+                        }
+                      + metadata     = {
+                          + description = "Tags on the Resource group the alert is placed in"
+                          + displayName = "Resource Group Tags"
+                        }
+                      + type         = "Object"
+                    }
+                  + effect                     = {
+                      + allowedValues = [
+                          + "deployIfNotExists",
+                          + "disabled",
+                        ]
+                      + defaultValue  = "disabled"
+                      + metadata      = {
+                          + description = "Effect of the policy"
+                          + displayName = "Effect"
+                        }
+                      + type          = "String"
+                    }
+                  + enabled                    = {
+                      + allowedValues = [
+                          + "true",
+                          + "false",
+                        ]
+                      + defaultValue  = "true"
+                      + metadata      = {
+                          + description = "Alert state for the alert"
+                          + displayName = "Alert State"
+                        }
+                      + type          = "String"
+                    }
+                }
+              + policyRule  = {
+                  + if   = {
+                      + allOf = [
+                          + {
+                              + equals = "Microsoft.Resources/subscriptions"
+                              + field  = "type"
+                            },
+                          + {
+                              + field = "[concat('tags[', parameters('MonitorDisableTagName'), ']')]"
+                              + notIn = "[parameters('MonitorDisableTagValues')]"
+                            },
+                        ]
+                    }
+                  + then = {
+                      + details = {
+                          + deployment         = {
+                              + location   = "northeurope"
+                              + properties = {
+                                  + mode       = "incremental"
+                                  + parameters = {
+                                      + ALZMonitorActionGroupEmail = {
+                                          + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                                        }
+                                      + BYOActionGroup             = {
+                                          + value = "[parameters('BYOActionGroup')]"
+                                        }
+                                      + alertResourceGroupLocation = {
+                                          + value = "[parameters('alertResourceGroupLocation')]"
+                                        }
+                                      + alertResourceGroupName     = {
+                                          + value = "[parameters('alertResourceGroupName')]"
+                                        }
+                                      + alertResourceGroupTags     = {
+                                          + value = "[parameters('alertResourceGroupTags')]"
+                                        }
+                                      + enabled                    = {
+                                          + value = "[parameters('enabled')]"
+                                        }
+                                    }
+                                  + template   = {
+                                      + "$schema"      = "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#"
+                                      + contentVersion = "1.0.0.0"
+                                      + parameters     = {
+                                          + ALZMonitorActionGroupEmail = {
+                                              + type = "Array"
+                                            }
+                                          + BYOActionGroup             = {
+                                              + type = "array"
+                                            }
+                                          + alertResourceGroupLocation = {
+                                              + type = "string"
+                                            }
+                                          + alertResourceGroupName     = {
+                                              + type = "string"
+                                            }
+                                          + alertResourceGroupTags     = {
+                                              + type = "object"
+                                            }
+                                          + enabled                    = {
+                                              + type = "string"
+                                            }
+                                        }
+                                      + resources      = [
+                                          + {
+                                              + apiVersion = "2021-04-01"
+                                              + location   = "[parameters('alertResourceGroupLocation')]"
+                                              + name       = "[parameters('alertResourceGroupName')]"
+                                              + tags       = "[parameters('alertResourceGroupTags')]"
+                                              + type       = "Microsoft.Resources/resourceGroups"
+                                            },
+                                          + {
+                                              + apiVersion    = "2019-10-01"
+                                              + dependsOn     = [
+                                                  + "[resourceId('Microsoft.Resources/resourceGroups', parameters('alertResourceGroupName'))]",
+                                                ]
+                                              + name          = "ServiceHealthPlannedMaintenance"
+                                              + properties    = {
+                                                  + mode       = "Incremental"
+                                                  + parameters = {
+                                                      + ALZMonitorActionGroupEmail = {
+                                                          + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                                                        }
+                                                      + BYOActionGroup             = {
+                                                          + value = "[parameters('BYOActionGroup')]"
+                                                        }
+                                                      + alertResourceGroupName     = {
+                                                          + value = "[parameters('alertResourceGroupName')]"
+                                                        }
+                                                      + enabled                    = {
+                                                          + value = "[parameters('enabled')]"
+                                                        }
+                                                    }
+                                                  + template   = {
+                                                      + "$schema"      = "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#"
+                                                      + contentVersion = "1.0.0.0"
+                                                      + parameters     = {
+                                                          + ALZMonitorActionGroupEmail = {
+                                                              + type = "Array"
+                                                            }
+                                                          + BYOActionGroup             = {
+                                                              + type = "array"
+                                                            }
+                                                          + alertResourceGroupName     = {
+                                                              + type = "string"
+                                                            }
+                                                          + enabled                    = {
+                                                              + type = "string"
+                                                            }
+                                                        }
+                                                      + resources      = [
+                                                          + {
+                                                              + apiVersion = "2020-10-01"
+                                                              + location   = "global"
+                                                              + name       = "ServiceHealthPlannedMaintenance"
+                                                              + properties = {
+                                                                  + actions     = {
+                                                                      + actionGroups = "[if(empty(parameters('BYOActionGroup')), array(createObject('actionGroupId', concat(subscription().Id, '/resourceGroups/', parameters('alertResourceGroupName'), '/providers/microsoft.insights/actionGroups/', 'ag-AMBA-SH-', subscription().displayName, '-001'))), variables('varActionGroupIds'))]"
+                                                                    }
+                                                                  + condition   = {
+                                                                      + allOf = [
+                                                                          + {
+                                                                              + equals = "ServiceHealth"
+                                                                              + field  = "category"
+                                                                            },
+                                                                          + {
+                                                                              + equals = "Maintenance"
+                                                                              + field  = "properties.incidentType"
+                                                                            },
+                                                                        ]
+                                                                    }
+                                                                  + description = "Service Health Planned Maintenance Alert"
+                                                                  + enabled     = "[parameters('enabled')]"
+                                                                  + parameters  = {
+                                                                      + enabled = {
+                                                                          + value = "[parameters('enabled')]"
+                                                                        }
+                                                                    }
+                                                                  + scopes      = [
+                                                                      + "[subscription().id]",
+                                                                    ]
+                                                                }
+                                                              + tags       = {
+                                                                  + _deployed_by_amba = true
+                                                                }
+                                                              + type       = "microsoft.insights/activityLogAlerts"
+                                                            },
+                                                        ]
+                                                      + variables      = {}
+                                                    }
+                                                }
+                                              + resourceGroup = "[parameters('alertResourceGroupName')]"
+                                              + type          = "Microsoft.Resources/deployments"
+                                            },
+                                        ]
+                                      + variables      = {
+                                          + copy = [
+                                              + {
+                                                  + count = "[length(parameters('BYOActionGroup'))]"
+                                                  + input = {
+                                                      + actionGroupId = "[trim(parameters('BYOActionGroup')[copyIndex('varActionGroupIds')])]"
+                                                    }
+                                                  + mode  = "serial"
+                                                  + name  = "varActionGroupIds"
+                                                },
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                          + deploymentScope    = "subscription"
+                          + existenceCondition = {
+                              + allOf = [
+                                  + {
+                                      + equals = "[parameters('enabled')]"
+                                      + field  = "Microsoft.Insights/ActivityLogAlerts/enabled"
+                                    },
+                                  + {
+                                      + anyOf = [
+                                          + {
+                                              + allOf = [
+                                                  + {
+                                                      + equals = true
+                                                      + value  = "[empty(parameters('BYOActionGroup'))]"
+                                                    },
+                                                  + {
+                                                      + contains = "ag-AMBA-SH-"
+                                                      + field    = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*].actionGroupId"
+                                                    },
+                                                ]
+                                            },
+                                          + {
+                                              + allOf = [
+                                                  + {
+                                                      + equals = false
+                                                      + value  = "[empty(parameters('BYOActionGroup'))]"
+                                                    },
+                                                  + {
+                                                      + count           = {
+                                                          + field = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*]"
+                                                          + where = {
+                                                              + anyOf = [
+                                                                  + {
+                                                                      + field = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*].actionGroupId"
+                                                                      + in    = "[parameters('BYOActionGroup')]"
+                                                                    },
+                                                                ]
+                                                            }
+                                                        }
+                                                      + greaterOrEquals = 1
+                                                    },
+                                                ]
+                                            },
+                                        ]
+                                    },
+                                  + {
+                                      + count  = {
+                                          + field = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*]"
+                                          + where = {
+                                              + anyOf = [
+                                                  + {
+                                                      + allOf = [
+                                                          + {
+                                                              + equals = "category"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].field"
+                                                            },
+                                                          + {
+                                                              + equals = "ServiceHealth"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].equals"
+                                                            },
+                                                        ]
+                                                    },
+                                                  + {
+                                                      + allOf = [
+                                                          + {
+                                                              + equals = "properties.incidentType"
+                                                              + field  = "microsoft.insights/activityLogAlerts/condition.allOf[*].field"
+                                                            },
+                                                          + {
+                                                              + equals = "Maintenance"
+                                                              + field  = "microsoft.insights/activityLogAlerts/condition.allOf[*].equals"
+                                                            },
+                                                        ]
+                                                    },
+                                                ]
+                                            }
+                                        }
+                                      + equals = 2
+                                    },
+                                ]
+                            }
+                          + existenceScope     = "resourcegroup"
+                          + resourceGroupName  = "[parameters('alertResourceGroupName')]"
+                          + roleDefinitionIds  = [
+                              + "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c",
+                            ]
+                          + type               = "Microsoft.Insights/activityLogAlerts"
+                        }
+                      + effect  = "[parameters('effect')]"
+                    }
+                }
+              + policyType  = "Custom"
+            }
+        }
+      + id                        = (known after apply)
+      + ignore_casing             = false
+      + ignore_missing_property   = true
+      + ignore_null_property      = false
+      + name                      = "Deploy_activitylog_ServiceHealth_Maintenance"
+      + output                    = (known after apply)
+      + parent_id                 = "/providers/Microsoft.Management/managementGroups/germanium"
+      + retry                     = {
+          + error_message_regex  = [
+              + "AuthorizationFailed",
+            ]
+          + interval_seconds     = 10
+          + max_interval_seconds = 180
+          + multiplier           = 1.5
+          + randomization_factor = 0.5
+        }
+      + schema_validation_enabled = true
+      + sensitive_body            = (write-only attribute)
+      + type                      = "Microsoft.Authorization/policyDefinitions@2023-04-01"
+
+      + timeouts {
+          + create = "15m"
+          + delete = "5m"
+          + read   = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_activitylog_ServiceHealth_SecurityAdvisory"] will be created
+  + resource "azapi_resource" "policy_definitions" {
+      + body                      = {
+          + properties = {
+              + description = "Policy to audit/deploy Service Health Security Advisory Alert"
+              + displayName = "Deploy Azure Monitor Baseline Alerts (AMBA-ALZ) - Service Health Security Advisory Alert"
+              + metadata    = {
+                  + _deployed_by_amba    = "True"
+                  + alzCloudEnvironments = [
+                      + "AzureCloud",
+                    ]
+                  + category             = "Monitoring"
+                  + source               = "https://github.com/Azure/azure-monitor-baseline-alerts/"
+                  + version              = "1.4.0"
+                }
+              + mode        = "All"
+              + parameters  = {
+                  + ALZMonitorActionGroupEmail = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Email addresses to send alerts to"
+                          + displayName = "Action Group Email Addresses"
+                        }
+                      + type         = "Array"
+                    }
+                  + BYOActionGroup             = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "The Resource IDs of existing Action Groups currently deployed in the environment."
+                          + displayName = "Customer defined Action Group Resource IDs"
+                        }
+                      + type         = "array"
+                    }
+                  + MonitorDisableTagName      = {
+                      + defaultValue = "MonitorDisable"
+                      + metadata     = {
+                          + description = "Tag name to disable monitoring. Set to true if monitoring should be disabled"
+                          + displayName = "ALZ Monitoring disabled tag name"
+                        }
+                      + type         = "String"
+                    }
+                  + MonitorDisableTagValues    = {
+                      + defaultValue = [
+                          + "true",
+                          + "Test",
+                          + "Dev",
+                          + "Sandbox",
+                        ]
+                      + metadata     = {
+                          + description = "Tag value(s) used to disable monitoring at the resource level. Set to true if monitoring should be disabled."
+                          + displayName = "ALZ Monitoring disabled tag values(s)"
+                        }
+                      + type         = "Array"
+                    }
+                  + alertResourceGroupLocation = {
+                      + defaultValue = "centralus"
+                      + metadata     = {
+                          + description = "Location of the Resource group the alert is placed in"
+                          + displayName = "Resource Group Location"
+                        }
+                      + type         = "String"
+                    }
+                  + alertResourceGroupName     = {
+                      + defaultValue = "rg-amba-monitoring-001"
+                      + metadata     = {
+                          + description = "Resource group the alert is placed in"
+                          + displayName = "Resource Group Name"
+                        }
+                      + type         = "String"
+                    }
+                  + alertResourceGroupTags     = {
+                      + defaultValue = {
+                          + _deployed_by_amba = true
+                        }
+                      + metadata     = {
+                          + description = "Tags on the Resource group the alert is placed in"
+                          + displayName = "Resource Group Tags"
+                        }
+                      + type         = "Object"
+                    }
+                  + effect                     = {
+                      + allowedValues = [
+                          + "deployIfNotExists",
+                          + "disabled",
+                        ]
+                      + defaultValue  = "disabled"
+                      + metadata      = {
+                          + description = "Effect of the policy"
+                          + displayName = "Effect"
+                        }
+                      + type          = "String"
+                    }
+                  + enabled                    = {
+                      + allowedValues = [
+                          + "true",
+                          + "false",
+                        ]
+                      + defaultValue  = "true"
+                      + metadata      = {
+                          + description = "Alert state for the alert"
+                          + displayName = "Alert State"
+                        }
+                      + type          = "String"
+                    }
+                }
+              + policyRule  = {
+                  + if   = {
+                      + allOf = [
+                          + {
+                              + equals = "Microsoft.Resources/subscriptions"
+                              + field  = "type"
+                            },
+                          + {
+                              + field = "[concat('tags[', parameters('MonitorDisableTagName'), ']')]"
+                              + notIn = "[parameters('MonitorDisableTagValues')]"
+                            },
+                        ]
+                    }
+                  + then = {
+                      + details = {
+                          + deployment         = {
+                              + location   = "northeurope"
+                              + properties = {
+                                  + mode       = "incremental"
+                                  + parameters = {
+                                      + ALZMonitorActionGroupEmail = {
+                                          + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                                        }
+                                      + BYOActionGroup             = {
+                                          + value = "[parameters('BYOActionGroup')]"
+                                        }
+                                      + alertResourceGroupLocation = {
+                                          + value = "[parameters('alertResourceGroupLocation')]"
+                                        }
+                                      + alertResourceGroupName     = {
+                                          + value = "[parameters('alertResourceGroupName')]"
+                                        }
+                                      + alertResourceGroupTags     = {
+                                          + value = "[parameters('alertResourceGroupTags')]"
+                                        }
+                                      + enabled                    = {
+                                          + value = "[parameters('enabled')]"
+                                        }
+                                    }
+                                  + template   = {
+                                      + "$schema"      = "https://schema.management.azure.com/schemas/2018-05-01/subscriptionDeploymentTemplate.json#"
+                                      + contentVersion = "1.0.0.0"
+                                      + parameters     = {
+                                          + ALZMonitorActionGroupEmail = {
+                                              + type = "Array"
+                                            }
+                                          + BYOActionGroup             = {
+                                              + type = "array"
+                                            }
+                                          + alertResourceGroupLocation = {
+                                              + type = "string"
+                                            }
+                                          + alertResourceGroupName     = {
+                                              + type = "string"
+                                            }
+                                          + alertResourceGroupTags     = {
+                                              + type = "object"
+                                            }
+                                          + enabled                    = {
+                                              + type = "string"
+                                            }
+                                        }
+                                      + resources      = [
+                                          + {
+                                              + apiVersion = "2021-04-01"
+                                              + location   = "[parameters('alertResourceGroupLocation')]"
+                                              + name       = "[parameters('alertResourceGroupName')]"
+                                              + tags       = "[parameters('alertResourceGroupTags')]"
+                                              + type       = "Microsoft.Resources/resourceGroups"
+                                            },
+                                          + {
+                                              + apiVersion    = "2019-10-01"
+                                              + dependsOn     = [
+                                                  + "[resourceId('Microsoft.Resources/resourceGroups', parameters('alertResourceGroupName'))]",
+                                                ]
+                                              + name          = "ServiceHealthSecurityIncident"
+                                              + properties    = {
+                                                  + mode       = "Incremental"
+                                                  + parameters = {
+                                                      + ALZMonitorActionGroupEmail = {
+                                                          + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                                                        }
+                                                      + BYOActionGroup             = {
+                                                          + value = "[parameters('BYOActionGroup')]"
+                                                        }
+                                                      + alertResourceGroupName     = {
+                                                          + value = "[parameters('alertResourceGroupName')]"
+                                                        }
+                                                      + enabled                    = {
+                                                          + value = "[parameters('enabled')]"
+                                                        }
+                                                    }
+                                                  + template   = {
+                                                      + "$schema"      = "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#"
+                                                      + contentVersion = "1.0.0.0"
+                                                      + parameters     = {
+                                                          + ALZMonitorActionGroupEmail = {
+                                                              + type = "Array"
+                                                            }
+                                                          + BYOActionGroup             = {
+                                                              + type = "array"
+                                                            }
+                                                          + alertResourceGroupName     = {
+                                                              + type = "string"
+                                                            }
+                                                          + enabled                    = {
+                                                              + type = "string"
+                                                            }
+                                                        }
+                                                      + resources      = [
+                                                          + {
+                                                              + apiVersion = "2020-10-01"
+                                                              + location   = "global"
+                                                              + name       = "ServiceHealthSecurityIncident"
+                                                              + properties = {
+                                                                  + actions     = {
+                                                                      + actionGroups = "[if(empty(parameters('BYOActionGroup')), array(createObject('actionGroupId', concat(subscription().Id, '/resourceGroups/', parameters('alertResourceGroupName'), '/providers/microsoft.insights/actionGroups/', 'ag-AMBA-SH-', subscription().displayName, '-001'))), variables('varActionGroupIds'))]"
+                                                                    }
+                                                                  + condition   = {
+                                                                      + allOf = [
+                                                                          + {
+                                                                              + equals = "ServiceHealth"
+                                                                              + field  = "category"
+                                                                            },
+                                                                          + {
+                                                                              + equals = "Security"
+                                                                              + field  = "properties.incidentType"
+                                                                            },
+                                                                        ]
+                                                                    }
+                                                                  + description = "Service Health Security Alert"
+                                                                  + enabled     = "[parameters('enabled')]"
+                                                                  + parameters  = {
+                                                                      + enabled = {
+                                                                          + value = "[parameters('enabled')]"
+                                                                        }
+                                                                    }
+                                                                  + scopes      = [
+                                                                      + "[subscription().id]",
+                                                                    ]
+                                                                }
+                                                              + tags       = {
+                                                                  + _deployed_by_amba = true
+                                                                }
+                                                              + type       = "microsoft.insights/activityLogAlerts"
+                                                            },
+                                                        ]
+                                                      + variables      = {}
+                                                    }
+                                                }
+                                              + resourceGroup = "[parameters('alertResourceGroupName')]"
+                                              + type          = "Microsoft.Resources/deployments"
+                                            },
+                                        ]
+                                      + variables      = {
+                                          + copy = [
+                                              + {
+                                                  + count = "[length(parameters('BYOActionGroup'))]"
+                                                  + input = {
+                                                      + actionGroupId = "[trim(parameters('BYOActionGroup')[copyIndex('varActionGroupIds')])]"
+                                                    }
+                                                  + mode  = "serial"
+                                                  + name  = "varActionGroupIds"
+                                                },
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                          + deploymentScope    = "subscription"
+                          + existenceCondition = {
+                              + allOf = [
+                                  + {
+                                      + equals = "[parameters('enabled')]"
+                                      + field  = "Microsoft.Insights/ActivityLogAlerts/enabled"
+                                    },
+                                  + {
+                                      + anyOf = [
+                                          + {
+                                              + allOf = [
+                                                  + {
+                                                      + equals = true
+                                                      + value  = "[empty(parameters('BYOActionGroup'))]"
+                                                    },
+                                                  + {
+                                                      + contains = "ag-AMBA-SH-"
+                                                      + field    = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*].actionGroupId"
+                                                    },
+                                                ]
+                                            },
+                                          + {
+                                              + allOf = [
+                                                  + {
+                                                      + equals = false
+                                                      + value  = "[empty(parameters('BYOActionGroup'))]"
+                                                    },
+                                                  + {
+                                                      + count           = {
+                                                          + field = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*]"
+                                                          + where = {
+                                                              + anyOf = [
+                                                                  + {
+                                                                      + field = "Microsoft.Insights/ActivityLogAlerts/actions.actionGroups[*].actionGroupId"
+                                                                      + in    = "[parameters('BYOActionGroup')]"
+                                                                    },
+                                                                ]
+                                                            }
+                                                        }
+                                                      + greaterOrEquals = 1
+                                                    },
+                                                ]
+                                            },
+                                        ]
+                                    },
+                                  + {
+                                      + count  = {
+                                          + field = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*]"
+                                          + where = {
+                                              + anyOf = [
+                                                  + {
+                                                      + allOf = [
+                                                          + {
+                                                              + equals = "category"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].field"
+                                                            },
+                                                          + {
+                                                              + equals = "ServiceHealth"
+                                                              + field  = "Microsoft.Insights/ActivityLogAlerts/condition.allOf[*].equals"
+                                                            },
+                                                        ]
+                                                    },
+                                                  + {
+                                                      + allOf = [
+                                                          + {
+                                                              + equals = "properties.incidentType"
+                                                              + field  = "microsoft.insights/activityLogAlerts/condition.allOf[*].field"
+                                                            },
+                                                          + {
+                                                              + equals = "Security"
+                                                              + field  = "microsoft.insights/activityLogAlerts/condition.allOf[*].equals"
+                                                            },
+                                                        ]
+                                                    },
+                                                ]
+                                            }
+                                        }
+                                      + equals = 2
+                                    },
+                                ]
+                            }
+                          + existenceScope     = "resourcegroup"
+                          + resourceGroupName  = "[parameters('alertResourceGroupName')]"
+                          + roleDefinitionIds  = [
+                              + "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c",
+                            ]
+                          + type               = "Microsoft.Insights/activityLogAlerts"
+                        }
+                      + effect  = "[parameters('effect')]"
+                    }
+                }
+              + policyType  = "Custom"
+            }
+        }
+      + id                        = (known after apply)
+      + ignore_casing             = false
+      + ignore_missing_property   = true
+      + ignore_null_property      = false
+      + name                      = "Deploy_activitylog_ServiceHealth_SecurityAdvisory"
+      + output                    = (known after apply)
+      + parent_id                 = "/providers/Microsoft.Management/managementGroups/germanium"
+      + retry                     = {
+          + error_message_regex  = [
+              + "AuthorizationFailed",
+            ]
+          + interval_seconds     = 10
+          + max_interval_seconds = 180
+          + multiplier           = 1.5
+          + randomization_factor = 0.5
+        }
+      + schema_validation_enabled = true
+      + sensitive_body            = (write-only attribute)
+      + type                      = "Microsoft.Authorization/policyDefinitions@2023-04-01"
+
+      + timeouts {
+          + create = "15m"
+          + delete = "5m"
+          + read   = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.amba_policy.azapi_resource.policy_role_assignments["3172f386-ed6e-53bb-b334-6050a593c9dc"] will be created
+  + resource "azapi_resource" "policy_role_assignments" {
+      + body                             = {
+          + properties = {
+              + description      = "Created by ALZ Terraform provider. Assignment required for Azure Policy."
+              + principalId      = (known after apply)
+              + principalType    = "ServicePrincipal"
+              + roleDefinitionId = "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c"
+            }
+        }
+      + id                               = (known after apply)
+      + ignore_casing                    = false
+      + ignore_missing_property          = true
+      + ignore_null_property             = false
+      + location                         = (known after apply)
+      + name                             = "3172f386-ed6e-53bb-b334-6050a593c9dc"
+      + output                           = (known after apply)
+      + parent_id                        = "/providers/Microsoft.Management/managementGroups/germanium"
+      + replace_triggers_external_values = [
+          + (known after apply),
+          + "/providers/Microsoft.Authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c",
+        ]
+      + retry                            = {
+          + error_message_regex  = [
+              + "AuthorizationFailed",
+              + "ResourceNotFound",
+              + "RoleAssignmentNotFound",
+            ]
+          + interval_seconds     = 10
+          + max_interval_seconds = 180
+          + multiplier           = 1.5
+          + randomization_factor = 0.5
+        }
+      + schema_validation_enabled        = true
+      + sensitive_body                   = (write-only attribute)
+      + tags                             = (known after apply)
+      + type                             = "Microsoft.Authorization/roleAssignments@2022-04-01"
+
+      + timeouts {
+          + create = "15m"
+          + delete = "5m"
+          + read   = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.amba_policy.azapi_resource.policy_set_definitions["germanium/Alerting-ServiceHealth"] will be created
+  + resource "azapi_resource" "policy_set_definitions" {
+      + body                             = {
+          + properties = {
+              + description       = "This initiative deploys Azure Monitor Baseline Alerts (AMBA-ALZ) to monitor Service Health Events such as Service issues, Planned maintenance, Health advisories, Security advisories, and Resource health."
+              + displayName       = "Deploy Azure Monitor Baseline Alerts (AMBA-ALZ) for Service Health"
+              + metadata          = {
+                  + _deployed_by_amba    = true
+                  + alzCloudEnvironments = [
+                      + "AzureCloud",
+                    ]
+                  + category             = "Monitoring"
+                  + source               = "https://github.com/Azure/azure-monitor-baseline-alerts/"
+                  + version              = "1.5.3"
+                }
+              + parameters        = {
+                  + ALZArmRoleId                         = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Arm Built-in Role Ids for action group to send alerts to"
+                          + displayName = "Arm Role Ids"
+                        }
+                      + type         = "array"
+                    }
+                  + ALZEventHubResourceId                = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Event Hub resource Ids for action group to send alerts to"
+                          + displayName = "Event Hub resource Ids"
+                        }
+                      + type         = "array"
+                    }
+                  + ALZFunctionResourceId                = {
+                      + defaultValue = ""
+                      + metadata     = {
+                          + description = "Function Resource Id for Action Group to send alerts to"
+                          + displayName = "Function Resource Id"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZFunctionTriggerUrl                = {
+                      + defaultValue = ""
+                      + metadata     = {
+                          + description = "URL that triggers the Function App"
+                          + displayName = "Function Trigger URL"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZLogicappCallbackUrl               = {
+                      + defaultValue = ""
+                      + metadata     = {
+                          + description = "Callback URL that triggers the Logic App"
+                          + displayName = "Logic App Callback URL"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZLogicappResourceId                = {
+                      + defaultValue = ""
+                      + metadata     = {
+                          + description = "Logic App Resource Id for Action Group to send alerts to"
+                          + displayName = "Logic App Resource Id"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZMonitorActionGroupEmail           = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Email addresses to send alerts to"
+                          + displayName = "Action Group Email Addresses"
+                        }
+                      + type         = "Array"
+                    }
+                  + ALZMonitorDisableTagName             = {
+                      + defaultValue = "MonitorDisable"
+                      + metadata     = {
+                          + description = "Tag name used to disable monitoring at the resource level. Set to true if monitoring should be disabled."
+                          + displayName = "ALZ Monitoring disabled tag name"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZMonitorDisableTagValues           = {
+                      + defaultValue = [
+                          + "true",
+                          + "Test",
+                          + "Dev",
+                          + "Sandbox",
+                        ]
+                      + metadata     = {
+                          + description = "Tag value(s) used to disable monitoring at the resource level. Set to true if monitoring should be disabled."
+                          + displayName = "ALZ Monitoring disabled tag values(s)"
+                        }
+                      + type         = "Array"
+                    }
+                  + ALZMonitorResourceGroupLocation      = {
+                      + defaultValue = "centralus"
+                      + metadata     = {
+                          + description = "Location of the resource group"
+                          + displayName = "Resource Group Location"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZMonitorResourceGroupName          = {
+                      + defaultValue = "rg-amba-monitoring-001"
+                      + metadata     = {
+                          + description = "Name of the resource group to deploy the alerts to"
+                          + displayName = "Resource Group Name"
+                        }
+                      + type         = "String"
+                    }
+                  + ALZMonitorResourceGroupTags          = {
+                      + defaultValue = {
+                          + _deployed_by_alz_monitor = true
+                        }
+                      + metadata     = {
+                          + description = "Tags to apply to the resource group"
+                          + displayName = "Resource Group Tags"
+                        }
+                      + type         = "Object"
+                    }
+                  + ALZWebhookServiceUri                 = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "Indicates the service uri(s) of the webhook to send alerts to"
+                          + displayName = "Webhook Service Uri(s)"
+                        }
+                      + type         = "Array"
+                    }
+                  + BYOActionGroup                       = {
+                      + defaultValue = []
+                      + metadata     = {
+                          + description = "The Resource IDs of existing Action Groups currently deployed in the environment."
+                          + displayName = "Customer defined Action Group Resource IDs"
+                        }
+                      + type         = "array"
+                    }
+                  + BYOAlertProcessingRule               = {
+                      + defaultValue = ""
+                      + metadata     = {
+                          + description = "The Resource ID of an existing Alert Processing Rule already deployed by the customer in his environment"
+                          + displayName = "Customer defined Alert Processing Rule Resource ID"
+                        }
+                      + type         = "String"
+                    }
+                  + ResHlthUnhealthyAlertState           = {
+                      + defaultValue = "true"
+                      + metadata     = {
+                          + description = "State of the Resource Health Unhealthy alert"
+                          + displayName = "Resource Health Unhealthy Alert State"
+                        }
+                      + type         = "string"
+                    }
+                  + ResHlthUnhealthyPolicyEffect         = {
+                      + allowedValues = [
+                          + "deployIfNotExists",
+                          + "disabled",
+                        ]
+                      + defaultValue  = "deployIfNotExists"
+                      + metadata      = {
+                          + description = "Policy effect for the alert, deployIfNotExists will deploy the alert if it does not exist"
+                          + displayName = "Resource Health Unhealthy Alert Policy Effect"
+                        }
+                      + type          = "string"
+                    }
+                  + SvcHlthAdvisoryAlertState            = {
+                      + defaultValue = "true"
+                      + metadata     = {
+                          + description = "State of the Service Health Advisory alert"
+                          + displayName = "Service Health Advisory Alert State"
+                        }
+                      + type         = "string"
+                    }
+                  + SvcHlthIncidentAlertState            = {
+                      + defaultValue = "true"
+                      + metadata     = {
+                          + description = "State of the Service Health Incident alert"
+                          + displayName = "Service Health Incident Alert State"
+                        }
+                      + type         = "string"
+                    }
+                  + SvcHlthMaintenanceAlertState         = {
+                      + defaultValue = "true"
+                      + metadata     = {
+                          + description = "State of the Service Health Maintenance alert"
+                          + displayName = "Service Health Maintenance Alert State"
+                        }
+                      + type         = "string"
+                    }
+                  + serviceHealthAdvisoryPolicyEffect    = {
+                      + allowedValues = [
+                          + "deployIfNotExists",
+                          + "disabled",
+                        ]
+                      + defaultValue  = "deployIfNotExists"
+                      + metadata      = {
+                          + description = "Policy effect for the alert, deployIfNotExists will deploy the alert if it does not exist"
+                          + displayName = "Service Health Advisory Alert Policy Effect"
+                        }
+                      + type          = "string"
+                    }
+                  + serviceHealthIncidentPolicyEffect    = {
+                      + allowedValues = [
+                          + "deployIfNotExists",
+                          + "disabled",
+                        ]
+                      + defaultValue  = "deployIfNotExists"
+                      + metadata      = {
+                          + description = "Policy effect for the alert, deployIfNotExists will deploy the alert if it does not exist"
+                          + displayName = "Service Health Incident Alert Policy Effect"
+                        }
+                      + type          = "string"
+                    }
+                  + serviceHealthMaintenancePolicyEffect = {
+                      + allowedValues = [
+                          + "deployIfNotExists",
+                          + "disabled",
+                        ]
+                      + defaultValue  = "deployIfNotExists"
+                      + metadata      = {
+                          + description = "Policy effect for the alert, deployIfNotExists will deploy the alert if it does not exist"
+                          + displayName = "Service Health Maintenance Alert Policy Effect"
+                        }
+                      + type          = "string"
+                    }
+                  + serviceHealthSecurityPolicyEffect    = {
+                      + allowedValues = [
+                          + "deployIfNotExists",
+                          + "disabled",
+                        ]
+                      + defaultValue  = "deployIfNotExists"
+                      + metadata      = {
+                          + description = "Policy effect for the alert, deployIfNotExists will deploy the alert if it does not exist"
+                          + displayName = "Service Health Security Advisory Alert Policy Effect"
+                        }
+                      + type          = "string"
+                    }
+                  + svcHlthSecAdvisoryAlertState         = {
+                      + defaultValue = "true"
+                      + metadata     = {
+                          + description = "State of the Service Health Security Advisory alert"
+                          + displayName = "Service Health Security Advisory Alert State"
+                        }
+                      + type         = "string"
+                    }
+                }
+              + policyDefinitions = [
+                  + {
+                      + parameters                  = {
+                          + ALZArmRoleId                    = {
+                              + value = "[parameters('ALZArmRoleId')]"
+                            }
+                          + ALZEventHubResourceId           = {
+                              + value = "[parameters('ALZEventHubResourceId')]"
+                            }
+                          + ALZFunctionResourceId           = {
+                              + value = "[parameters('ALZFunctionResourceId')]"
+                            }
+                          + ALZFunctionTriggerUrl           = {
+                              + value = "[parameters('ALZFunctionTriggerUrl')]"
+                            }
+                          + ALZLogicappCallbackUrl          = {
+                              + value = "[parameters('ALZLogicappCallbackUrl')]"
+                            }
+                          + ALZLogicappResourceId           = {
+                              + value = "[parameters('ALZLogicappResourceId')]"
+                            }
+                          + ALZMonitorActionGroupEmail      = {
+                              + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                            }
+                          + ALZMonitorResourceGroupLocation = {
+                              + value = "[parameters('ALZMonitorResourceGroupLocation')]"
+                            }
+                          + ALZMonitorResourceGroupName     = {
+                              + value = "[parameters('ALZMonitorResourceGroupName')]"
+                            }
+                          + ALZMonitorResourceGroupTags     = {
+                              + value = "[parameters('ALZMonitorResourceGroupTags')]"
+                            }
+                          + ALZWebhookServiceUri            = {
+                              + value = "[parameters('ALZWebhookServiceUri')]"
+                            }
+                          + BYOActionGroup                  = {
+                              + value = "[parameters('BYOActionGroup')]"
+                            }
+                          + BYOAlertProcessingRule          = {
+                              + value = "[parameters('BYOAlertProcessingRule')]"
+                            }
+                          + MonitorDisableTagName           = {
+                              + value = "[parameters('ALZMonitorDisableTagName')]"
+                            }
+                          + MonitorDisableTagValues         = {
+                              + value = "[parameters('ALZMonitorDisableTagValues')]"
+                            }
+                        }
+                      + policyDefinitionId          = "/providers/Microsoft.Management/managementGroups/germanium/providers/Microsoft.Authorization/policyDefinitions/Deploy_ServiceHealth_ActionGroups"
+                      + policyDefinitionReferenceId = "ALZ_ServiceHealth_ActionGroups"
+                    },
+                  + {
+                      + parameters                  = {
+                          + BYOActionGroup             = {
+                              + value = "[parameters('BYOActionGroup')]"
+                            }
+                          + MonitorDisableTagName      = {
+                              + value = "[parameters('ALZMonitorDisableTagName')]"
+                            }
+                          + MonitorDisableTagValues    = {
+                              + value = "[parameters('ALZMonitorDisableTagValues')]"
+                            }
+                          + alertResourceGroupLocation = {
+                              + value = "[parameters('ALZMonitorResourceGroupLocation')]"
+                            }
+                          + alertResourceGroupName     = {
+                              + value = "[parameters('ALZMonitorResourceGroupName')]"
+                            }
+                          + alertResourceGroupTags     = {
+                              + value = "[parameters('ALZMonitorResourceGroupTags')]"
+                            }
+                          + effect                     = {
+                              + value = "[parameters('ResHlthUnhealthyPolicyEffect')]"
+                            }
+                          + enabled                    = {
+                              + value = "[parameters('ResHlthUnhealthyAlertState')]"
+                            }
+                        }
+                      + policyDefinitionId          = "/providers/Microsoft.Management/managementGroups/germanium/providers/Microsoft.Authorization/policyDefinitions/Deploy_activitylog_ResourceHealth_Unhealthy_Alert"
+                      + policyDefinitionReferenceId = "ALZ_ResHlthUnhealthy"
+                    },
+                  + {
+                      + parameters                  = {
+                          + ALZMonitorActionGroupEmail = {
+                              + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                            }
+                          + BYOActionGroup             = {
+                              + value = "[parameters('BYOActionGroup')]"
+                            }
+                          + MonitorDisableTagName      = {
+                              + value = "[parameters('ALZMonitorDisableTagName')]"
+                            }
+                          + MonitorDisableTagValues    = {
+                              + value = "[parameters('ALZMonitorDisableTagValues')]"
+                            }
+                          + alertResourceGroupLocation = {
+                              + value = "[parameters('ALZMonitorResourceGroupLocation')]"
+                            }
+                          + alertResourceGroupName     = {
+                              + value = "[parameters('ALZMonitorResourceGroupName')]"
+                            }
+                          + alertResourceGroupTags     = {
+                              + value = "[parameters('ALZMonitorResourceGroupTags')]"
+                            }
+                          + effect                     = {
+                              + value = "[parameters('serviceHealthAdvisoryPolicyEffect')]"
+                            }
+                          + enabled                    = {
+                              + value = "[parameters('SvcHlthAdvisoryAlertState')]"
+                            }
+                        }
+                      + policyDefinitionId          = "/providers/Microsoft.Management/managementGroups/germanium/providers/Microsoft.Authorization/policyDefinitions/Deploy_activitylog_ServiceHealth_HealthAdvisory"
+                      + policyDefinitionReferenceId = "ALZ_SvcHlthAdvisory"
+                    },
+                  + {
+                      + parameters                  = {
+                          + ALZMonitorActionGroupEmail = {
+                              + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                            }
+                          + BYOActionGroup             = {
+                              + value = "[parameters('BYOActionGroup')]"
+                            }
+                          + MonitorDisableTagName      = {
+                              + value = "[parameters('ALZMonitorDisableTagName')]"
+                            }
+                          + MonitorDisableTagValues    = {
+                              + value = "[parameters('ALZMonitorDisableTagValues')]"
+                            }
+                          + alertResourceGroupLocation = {
+                              + value = "[parameters('ALZMonitorResourceGroupLocation')]"
+                            }
+                          + alertResourceGroupName     = {
+                              + value = "[parameters('ALZMonitorResourceGroupName')]"
+                            }
+                          + alertResourceGroupTags     = {
+                              + value = "[parameters('ALZMonitorResourceGroupTags')]"
+                            }
+                          + effect                     = {
+                              + value = "[parameters('serviceHealthIncidentPolicyEffect')]"
+                            }
+                          + enabled                    = {
+                              + value = "[parameters('SvcHlthIncidentAlertState')]"
+                            }
+                        }
+                      + policyDefinitionId          = "/providers/Microsoft.Management/managementGroups/germanium/providers/Microsoft.Authorization/policyDefinitions/Deploy_activitylog_ServiceHealth_Incident"
+                      + policyDefinitionReferenceId = "ALZ_SvcHlthIncident"
+                    },
+                  + {
+                      + parameters                  = {
+                          + ALZMonitorActionGroupEmail = {
+                              + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                            }
+                          + BYOActionGroup             = {
+                              + value = "[parameters('BYOActionGroup')]"
+                            }
+                          + MonitorDisableTagName      = {
+                              + value = "[parameters('ALZMonitorDisableTagName')]"
+                            }
+                          + MonitorDisableTagValues    = {
+                              + value = "[parameters('ALZMonitorDisableTagValues')]"
+                            }
+                          + alertResourceGroupLocation = {
+                              + value = "[parameters('ALZMonitorResourceGroupLocation')]"
+                            }
+                          + alertResourceGroupName     = {
+                              + value = "[parameters('ALZMonitorResourceGroupName')]"
+                            }
+                          + alertResourceGroupTags     = {
+                              + value = "[parameters('ALZMonitorResourceGroupTags')]"
+                            }
+                          + effect                     = {
+                              + value = "[parameters('serviceHealthMaintenancePolicyEffect')]"
+                            }
+                          + enabled                    = {
+                              + value = "[parameters('SvcHlthMaintenanceAlertState')]"
+                            }
+                        }
+                      + policyDefinitionId          = "/providers/Microsoft.Management/managementGroups/germanium/providers/Microsoft.Authorization/policyDefinitions/Deploy_activitylog_ServiceHealth_Maintenance"
+                      + policyDefinitionReferenceId = "ALZ_SvcHlthMaintenance"
+                    },
+                  + {
+                      + parameters                  = {
+                          + ALZMonitorActionGroupEmail = {
+                              + value = "[parameters('ALZMonitorActionGroupEmail')]"
+                            }
+                          + BYOActionGroup             = {
+                              + value = "[parameters('BYOActionGroup')]"
+                            }
+                          + MonitorDisableTagName      = {
+                              + value = "[parameters('ALZMonitorDisableTagName')]"
+                            }
+                          + MonitorDisableTagValues    = {
+                              + value = "[parameters('ALZMonitorDisableTagValues')]"
+                            }
+                          + alertResourceGroupLocation = {
+                              + value = "[parameters('ALZMonitorResourceGroupLocation')]"
+                            }
+                          + alertResourceGroupName     = {
+                              + value = "[parameters('ALZMonitorResourceGroupName')]"
+                            }
+                          + alertResourceGroupTags     = {
+                              + value = "[parameters('ALZMonitorResourceGroupTags')]"
+                            }
+                          + effect                     = {
+                              + value = "[parameters('serviceHealthSecurityPolicyEffect')]"
+                            }
+                          + enabled                    = {
+                              + value = "[parameters('svcHlthSecAdvisoryAlertState')]"
+                            }
+                        }
+                      + policyDefinitionId          = "/providers/Microsoft.Management/managementGroups/germanium/providers/Microsoft.Authorization/policyDefinitions/Deploy_activitylog_ServiceHealth_SecurityAdvisory"
+                      + policyDefinitionReferenceId = "ALZ_svcHlthSecAdvisory"
+                    },
+                ]
+              + policyType        = "Custom"
+            }
+        }
+      + id                               = (known after apply)
+      + ignore_casing                    = false
+      + ignore_missing_property          = true
+      + ignore_null_property             = false
+      + name                             = "Alerting-ServiceHealth"
+      + output                           = (known after apply)
+      + parent_id                        = "/providers/Microsoft.Management/managementGroups/germanium"
+      + replace_triggers_external_values = "Custom"
+      + retry                            = {
+          + error_message_regex  = [
+              + "AuthorizationFailed",
+            ]
+          + interval_seconds     = 10
+          + max_interval_seconds = 180
+          + multiplier           = 1.5
+          + randomization_factor = 0.5
+        }
+      + schema_validation_enabled        = true
+      + sensitive_body                   = (write-only attribute)
+      + type                             = "Microsoft.Authorization/policySetDefinitions@2023-04-01"
+
+      + timeouts {
+          + create = "15m"
+          + delete = "5m"
+          + read   = "5m"
+          + update = "5m"
+        }
+    }
+
+  # module.amba_policy.terraform_data.policy_assignments_dependencies will be created
+  + resource "terraform_data" "policy_assignments_dependencies" {
+      + id     = (known after apply)
+      + input  = "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      + output = (known after apply)
+    }
+
+  # module.amba_policy.terraform_data.policy_role_assignments_dependencies will be created
+  + resource "terraform_data" "policy_role_assignments_dependencies" {
+      + id     = (known after apply)
+      + input  = "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      + output = (known after apply)
+    }
+
+  # module.amba_policy.time_sleep.after_management_groups will be created
+  + resource "time_sleep" "after_management_groups" {
+      + create_duration  = "0s"
+      + destroy_duration = "0s"
+      + id               = (known after apply)
+      + triggers         = {
+          + "management_groups" = "ca9d65db9cf3569146088c8fff986aeae3d42700322e11c20c403b53e253efe5"
+        }
+    }
+
+  # module.amba_policy.time_sleep.after_policy_definitions will be created
+  + resource "time_sleep" "after_policy_definitions" {
+      + create_duration  = "0s"
+      + destroy_duration = "0s"
+      + id               = (known after apply)
+      + triggers         = {
+          + "policy_definitions" = "ff70352f613a62d031216b7a1de07ec4f22585bb4e8cc08a1b5f6cc1d9432caa"
+        }
+    }
+
+  # module.amba_policy.time_sleep.after_policy_set_definitions will be created
+  + resource "time_sleep" "after_policy_set_definitions" {
+      + create_duration  = "0s"
+      + destroy_duration = "0s"
+      + id               = (known after apply)
+      + triggers         = {
+          + "policy_definitions" = "b7d8650c53d460a6d3dc179aadc75ecfee44e6df79956cc8b6e166bc959bb651"
+        }
+    }
+
+Plan: 14 to add, 0 to change, 0 to destroy

@@ -1,0 +1,14 @@
+  # module.amba_policy.azapi_resource.policy_assignments["germanium/Deploy-AMBA-SvcHealth"] will be created
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_ServiceHealth_ActionGroups"] will be created
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_activitylog_ResourceHealth_Unhealthy_Alert"] will be created
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_activitylog_ServiceHealth_HealthAdvisory"] will be created
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_activitylog_ServiceHealth_Incident"] will be created
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_activitylog_ServiceHealth_Maintenance"] will be created
+  # module.amba_policy.azapi_resource.policy_definitions["germanium/Deploy_activitylog_ServiceHealth_SecurityAdvisory"] will be created
+  # module.amba_policy.azapi_resource.policy_role_assignments["3172f386-ed6e-53bb-b334-6050a593c9dc"] will be created
+  # module.amba_policy.azapi_resource.policy_set_definitions["germanium/Alerting-ServiceHealth"] will be created
+  # module.amba_policy.terraform_data.policy_assignments_dependencies will be created
+  # module.amba_policy.terraform_data.policy_role_assignments_dependencies will be created
+  # module.amba_policy.time_sleep.after_management_groups will be created
+  # module.amba_policy.time_sleep.after_policy_definitions will be created
+  # module.amba_policy.time_sleep.after_policy_set_definitions will be created
