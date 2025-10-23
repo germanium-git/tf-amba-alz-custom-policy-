@@ -6,7 +6,8 @@
   ],
   "policy_definitions": [
     "Deploy_StorageAccount_Availability_Alert",
-    "Deploy_activitylog_StorageAccount_Delete"
+    "Deploy_activitylog_StorageAccount_Delete",
+    "Deploy_StorageAccount_SuccessServerLatency_Alert"
   ],
   "policy_set_definitions": [
     "Alerting-Storage"
